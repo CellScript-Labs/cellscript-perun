@@ -52,3 +52,11 @@ With [the pinned compiler](compiler.rev) at `1f465296`, run `cargo test --locked
 The [SDK signing evidence](https://github.com/CellScript-Labs/CellScript/blob/1f465296582894c0269e890a6fd05c8f9fc1e1b8/crates/cellscript-ckb-adapter/src/protocol_bundle.rs#L1170) requires a canonical `WitnessArgs` at each position. In [the local corpus](docs/witness.json), 4 of 6 application transactions round-trip all slots through that codec. The [test](tests/witness.rs) verifies 10 standard tables, 4 raw empty slots and 0 other payloads outside the table codec. The decoder check measures representation only. The [signed study](docs/SIGNED_NODE.md) checks execution.
 
 The [shared issue candidate](https://github.com/CellScript-Labs/cellscript-cobuild/blob/0575c0b5878ed6d2aad435c703999e1086f2e93c/docs/ISSUE_RAW_WITNESSES.md) proposes explicit encoding and byte ownership before signing. Keep the current checks on standard tables and require every unassigned byte to stay fixed. Do not infer a protocol from a decoding failure.
+
+## 0.40 follow-up · observable rejection order
+
+**High impact for protocol compatibility.** The public compiler `1f465296582894c0269e890a6fd05c8f9fc1e1b8` preserved the decision but lost the expected exit in 6 of 6 rejected cases. Replaying the unannotated source on the immediate control and development builds retained those failures. The [mapped trial](research/failure-abi/) on `788968d6f1bdc04d3e7ba85af533309e0ecf8112` restores all 9 selected exits. The upstream programs and fixtures remain pinned. This is an opt-in result for [CellScript #143](https://github.com/CellScript-Labs/CellScript/issues/143).
+
+Pass empty args, a truncated channel hash and a full hash with no matching Type to the Funds Lock. Keep the size checks ahead of fixed-width decoding. A checked fixed-width accessor with a caller-selected rejection could avoid the second read.
+
+**Performance and maintenance.** The selected ELF grows by 168 bytes and accepted cycles rise by 2,487 in aggregate. Peak stack falls by 5,184 bytes. The strict no-increase target remains open. Measure each new precondition separately before claiming zero overhead. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.

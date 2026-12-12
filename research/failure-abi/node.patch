@@ -1,0 +1,12 @@
+diff --git a/node/src/ledger.rs b/node/src/ledger.rs
+--- a/node/src/ledger.rs
++++ b/node/src/ledger.rs
+@@ -78 +78 @@
+-            if translated { 5 } else { PCTSNotFound as i64 },
++            PCTSNotFound as i64,
+diff --git a/node/src/receipts.rs b/node/src/receipts.rs
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -94 +94 @@
+-            if translated { 5 } else { PCTSNotFound as i64 },
++            PCTSNotFound as i64,

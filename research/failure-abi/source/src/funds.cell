@@ -1,0 +1,26 @@
+module perun::funds;
+
+error FundsError {
+    TotalSizeNotMatch = 13,
+    NoArgs = 19,
+    PctsNotFound = 77,
+}
+
+// The canonical Script header occupies 53 bytes. Distinguish an empty
+// argument from an ill-sized Byte32 before the fixed-width read.
+lock unlock() {
+    let first = source::group_input(0);
+    let size = ckb::cell_lock_size(first);
+    require size > 53 else FundsError::NoArgs;
+    require size == 85 else FundsError::TotalSizeNotMatch;
+    let channel_type = Hash::from_bytes(ckb::cell_lock_args32(first));
+    let count = ckb::cell_count(source::input(0));
+    for index in 0..count {
+        let cell = source::input(index);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == channel_type {
+            return true;
+        }
+    }
+    require false else FundsError::PctsNotFound;
+    true
+}

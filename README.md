@@ -2,6 +2,8 @@
 
 **Experimental research.** The funds Lock has 9 paired Rust and CellScript CKB-VM cases. This is one component of Perun. Do not use these artifacts to control funds.
 
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 9/9 paired verdicts and numeric exits agree, including 6 rejections. The public baseline below remains pinned for independent reproduction.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [perun-network/perun-ckb-contract](https://github.com/perun-network/perun-ckb-contract) at [`1effe30f6a1ce24dc0b35c0ff33b492a87eb1958`](https://github.com/perun-network/perun-ckb-contract/tree/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958) |

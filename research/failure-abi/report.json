@@ -1,0 +1,134 @@
+{
+  "schema": "grand-translation-failure-abi-extension-v1",
+  "baseline": "59920252ff1dda38dc1dd757bfb5b2c1e85e821f",
+  "upstream": "1effe30f6a1ce24dc0b35c0ff33b492a87eb1958",
+  "historical_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "control_compiler": "72c1bc7fa3f55c1218201bde1395682c7289fad6",
+  "compiler": "788968d6f1bdc04d3e7ba85af533309e0ecf8112",
+  "equivalence_proven": false,
+  "entries": {
+    "funds": {
+      "source": "src/funds.cell",
+      "control_source": {
+        "sha256": "56d175d44f2eb7f7cbbfad7d3758b21bbb1849ea97cf3dbc8376f05cb8a222bf",
+        "physical_lines": 18,
+        "source_bytes": 552
+      },
+      "mapped_source": {
+        "sha256": "6119356e0f787b02dbb83ffad0f774f73fa10b305fe05692798bb7bd4f0cc95a",
+        "physical_lines": 26,
+        "source_bytes": 829
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "control_proof_records": 10,
+      "mapped_proof_records": 16,
+      "mapped_failure_proofs": 3,
+      "failure_abi": {
+        "schema": "cellscript-failure-abi-v1",
+        "assignments": [
+          {
+            "module": "perun::funds",
+            "declaration": "FundsError",
+            "variant": "NoArgs",
+            "exit": 19
+          },
+          {
+            "module": "perun::funds",
+            "declaration": "FundsError",
+            "variant": "PctsNotFound",
+            "exit": 77
+          },
+          {
+            "module": "perun::funds",
+            "declaration": "FundsError",
+            "variant": "TotalSizeNotMatch",
+            "exit": 13
+          }
+        ]
+      },
+      "checker_accepted": true,
+      "strict_issues": 0
+    }
+  },
+  "samples": [
+    {
+      "name": "measurements",
+      "entry": "funds",
+      "pairs": 9,
+      "accepted": 3,
+      "rejected": 6,
+      "before_exit_differences": 6,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "240929a1b85c007a4dba45ae6047c07fb7efb1ba301e605e744192807bfa27de",
+      "candidate_replay_sha256": "680ce11fa6ec6ffc347188578e1ee8a81bfd333f9990486467854cf3a1033aa3",
+      "upstream": {
+        "elf_sha256": "29279cb2b83daf37467de266004744576834fa05013aa79f2c8f609bbbc50fc4",
+        "elf_bytes": 36056,
+        "code_cell_shannons": 3611700000000,
+        "accepted_cycles": 162285,
+        "rejected_cycles": 232204,
+        "peak_stack_bytes": 1664,
+        "max_touched_bytes": 581632
+      },
+      "control": {
+        "elf_sha256": "d21d0e3455f7f51a10c288376b0675f5b5f1098f928019cabb8db68018384016",
+        "elf_bytes": 2464,
+        "code_cell_shannons": 252500000000,
+        "accepted_cycles": 23765,
+        "rejected_cycles": 19515,
+        "peak_stack_bytes": 6768,
+        "max_touched_bytes": 16384
+      },
+      "mapped": {
+        "elf_sha256": "73709dc58facb6caaffae0cce6502e89c5958e5d23a069332805c1bce6399b6e",
+        "elf_bytes": 2632,
+        "code_cell_shannons": 269300000000,
+        "accepted_cycles": 26252,
+        "rejected_cycles": 24320,
+        "peak_stack_bytes": 1584,
+        "max_touched_bytes": 12288
+      }
+    }
+  ]
+}
