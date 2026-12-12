@@ -26,7 +26,7 @@ The funds Lock accepts a 32-byte channel Type Script hash in its arguments. It s
 
 [CellScript source](src/funds.cell) · [Original entry](https://github.com/perun-network/perun-ckb-contract/blob/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958/contracts/perun-funds-lockscript/src/lib.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
 
-The dummy matching Type script isolates the funds predicate. It proves no channel state transition or participant authorization. The channel and virtual-channel Type and Lock programs, token handling, dispute deadlines and signed lifecycle remain open.
+The nine isolated comparisons use a dummy Type. A [separate signed ledger run](docs/SIGNED_NODE.md) exercises the real upstream channel Type and Lock during opening, second funding and cooperative close. Independent channel program translation, virtual channels, tokens, dispute deadlines and the remaining lifecycle paths stay open.
 
 ## Reproduce
 
@@ -34,8 +34,11 @@ On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard 
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
+rustup toolchain install 1.92.0 --profile minimal --target riscv64imac-unknown-none-elf
 rustup target add --toolchain 1.97.1 riscv64imac-unknown-none-elf
 ./scripts/check.sh
 ```
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.
+
+The default check also replays six signed transactions and twelve negative controls offline. Use [the local node procedure](docs/SIGNED_NODE.md) to repeat the full ledger trial on a fresh chain.

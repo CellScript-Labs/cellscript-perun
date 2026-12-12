@@ -23,3 +23,11 @@ make -C contracts/perun-funds-lockscript TOP="$PWD" CUSTOM_RUSTFLAGS="-C debug-a
 mkdir -p "$root/target"
 cp build/perun-funds-lockscript "$root/target/upstream.elf"
 sha256sum "$root/target/upstream.elf"
+
+# The upstream channel Type needs the earlier RISC-V toolchain.
+export RUSTUP_TOOLCHAIN=1.92.0
+for name in perun-channel-lockscript perun-channel-typescript; do
+  make -C "contracts/$name" TOP="$PWD" CUSTOM_RUSTFLAGS="-C debug-assertions --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo" MODE=release BUILD_DIR=build CARGO_ARGS=--locked build
+  cp "build/$name" "$root/target/$name.elf"
+  sha256sum "$root/target/$name.elf"
+done

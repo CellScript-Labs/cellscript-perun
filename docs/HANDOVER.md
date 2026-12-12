@@ -11,3 +11,7 @@
 The actual channel Type input discharges a required child of the funds spend. Link it to the complete Script hash in each funds Lock and reserve the channel state transition once. Require a separate payout assignment for each beneficiary.
 
 This is a design constraint for future ProtocolBundle and Recipe replay. No signed bundle or cross-protocol composition is claimed.
+
+## Signed reference lifecycle
+
+Reproduce [the paired channel trial](SIGNED_NODE.md) before changing channel encodings, toolchains or the funds Script identity. Compare the two final state digests, six independent transaction signatures and all twelve rejected alternatives. Retain both channel programs as pinned reference binaries until separate implementations have their own evidence. The direct transaction builder does not establish bundle acceptance.

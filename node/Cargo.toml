@@ -1,0 +1,26 @@
+[workspace]
+
+[package]
+name = "perun-signed-replay"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+cellscript-tools = { path = "../.deps/cellscript/crates/cellscript-tools" }
+ckb-jsonrpc-types = "=1.1.1"
+ckb-types = "=1.1.1"
+getrandom = { version = "0.3", features = ["std"] }
+secp256k1 = { version = "=0.28.2", features = ["recovery"] }
+perun-common = { path = "../.deps/perun/crates/perun-common", default-features = false, features = ["testing"] }
+perun-types = { package = "ckb-types", version = "=0.200.0" }
+alloy-sol-types = { version = "=0.7.7", default-features = false }
+sha3 = "0.10"
+serde_json = "1"
+
+[dev-dependencies]
+ckb-testtool = "=1.1.1"
+ckb-system-scripts = "=0.5.4"

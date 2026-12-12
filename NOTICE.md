@@ -7,3 +7,5 @@ Perun is the work of Perun Network, including Norbert Dzikowski, Jan Bormet, rav
 The test harness imports the pinned compiler's measurement and memory observer code under the [CellScript Core Team MIT notice](licenses/CellScript-MIT). The original Rust build is fetched from its upstream repository and compiled locally.
 
 The reference uses Rust, ckb-std, perun-common and C BLAKE2b bindings. The script build uses the pinned ckb-std libc headers in declaration-only mode. No upstream source edits are required.
+
+The node harness adapts the programme's MIT-licensed Spore and Fiber integration helpers. See [Spore](https://github.com/CellScript-Labs/cellscript-spore) and [Fiber](https://github.com/CellScript-Labs/cellscript-fiber). It uses Perun's pinned Molecule, Solidity and signature support via Cargo, and reconstructs CKB genesis dependencies with ckb-system-scripts. All upstream dependencies retain their own terms.
