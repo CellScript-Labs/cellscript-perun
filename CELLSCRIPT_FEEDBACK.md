@@ -40,3 +40,7 @@ Rows below are one-based positions in the paired array. Only differing exits are
 ### Signed ledger follow-up
 
 Run `./scripts/node.sh` and inspect the fourth negative control of each arm in [the receipts](docs/signed.json). A funds spend without the associated channel rejects in both configurations. The original returns 77 and the translated Lock returns 5. The other five rejections match on the upstream channel programs. This confirms the diagnostic limitation on a live node. The channel build's Rust toolchain difference is an upstream build constraint.
+
+## Witness layout and signing coverage · Integration review
+
+With compiler `1f465296` and the [pinned reference](upstream.rev) run `cargo test --locked --test witness` after preparing the project. The [inventory](docs/witness.json) covers 6 application transactions and 14 slots, including 0 extras. The paired layouts, Lock and Type group positions and archived fingerprints pass. The branch-specific [witness policy](docs/WITNESS.md) lists signing and trust boundaries. The tests concern this corpus. Generic read coverage, conflicting writers and the signing order for new combinations still need review. Record any divergence with the exact upstream payload, reader, signing transcript and independent replay before assigning a compiler regression.

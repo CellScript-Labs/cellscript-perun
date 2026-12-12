@@ -1,0 +1,199 @@
+{
+  "upstream": "1effe30f6a1ce24dc0b35c0ff33b492a87eb1958",
+  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "files": {
+    "signed.json": {
+      "/cellscript/closed": {
+        "input_count": 4,
+        "lock_group_first": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "type_groups": [
+          {
+            "inputs": [
+              0
+            ],
+            "outputs": []
+          }
+        ],
+        "slots": [
+          {
+            "kind": "WitnessArgs",
+            "lock": null,
+            "input_type": 278,
+            "output_type": null
+          },
+          {
+            "kind": "WitnessArgs",
+            "lock": 65,
+            "input_type": null,
+            "output_type": null
+          },
+          {
+            "kind": "empty"
+          },
+          {
+            "kind": "empty"
+          }
+        ],
+        "sha256": "51ea83a64ba2792434c10a9a9640f3fd732e21f028aa4a062e2c393138e8c865"
+      },
+      "/cellscript/funded": {
+        "input_count": 2,
+        "lock_group_first": [
+          0,
+          1
+        ],
+        "type_groups": [
+          {
+            "inputs": [
+              0
+            ],
+            "outputs": [
+              0
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "kind": "WitnessArgs",
+            "lock": null,
+            "input_type": 5,
+            "output_type": null
+          },
+          {
+            "kind": "WitnessArgs",
+            "lock": 65,
+            "input_type": null,
+            "output_type": null
+          }
+        ],
+        "sha256": "7e6d2111bf42917f2ec8b27f7c9c93b8c2b89f5cb847c9e9b215d00ef428849e"
+      },
+      "/cellscript/opened": {
+        "input_count": 1,
+        "lock_group_first": [
+          0
+        ],
+        "type_groups": [
+          {
+            "inputs": [],
+            "outputs": [
+              0
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "kind": "WitnessArgs",
+            "lock": 65,
+            "input_type": null,
+            "output_type": null
+          }
+        ],
+        "sha256": "9241f6a0f6b8852efd19e1feb60384ce69be8d3966c222122466a59d271f199f"
+      },
+      "/deployment": {
+        "input_count": 135,
+        "setup": true,
+        "sha256": "55c2c160b68c940e237baffbc7e1cc322cc1e1e52179705a9ec93cc3bcf85053"
+      },
+      "/original/closed": {
+        "input_count": 4,
+        "lock_group_first": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "type_groups": [
+          {
+            "inputs": [
+              0
+            ],
+            "outputs": []
+          }
+        ],
+        "slots": [
+          {
+            "kind": "WitnessArgs",
+            "lock": null,
+            "input_type": 278,
+            "output_type": null
+          },
+          {
+            "kind": "WitnessArgs",
+            "lock": 65,
+            "input_type": null,
+            "output_type": null
+          },
+          {
+            "kind": "empty"
+          },
+          {
+            "kind": "empty"
+          }
+        ],
+        "sha256": "db8f8eef668ecb84e8138b380bfb07c48223440b66321aeedc84b2bea33d499d"
+      },
+      "/original/funded": {
+        "input_count": 2,
+        "lock_group_first": [
+          0,
+          1
+        ],
+        "type_groups": [
+          {
+            "inputs": [
+              0
+            ],
+            "outputs": [
+              0
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "kind": "WitnessArgs",
+            "lock": null,
+            "input_type": 5,
+            "output_type": null
+          },
+          {
+            "kind": "WitnessArgs",
+            "lock": 65,
+            "input_type": null,
+            "output_type": null
+          }
+        ],
+        "sha256": "11733109db11394ae49695ea092b7ed1a9b5455f23d189300f5eb5e1e0020f61"
+      },
+      "/original/opened": {
+        "input_count": 1,
+        "lock_group_first": [
+          0
+        ],
+        "type_groups": [
+          {
+            "inputs": [],
+            "outputs": [
+              0
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "kind": "WitnessArgs",
+            "lock": 65,
+            "input_type": null,
+            "output_type": null
+          }
+        ],
+        "sha256": "b73235fec855ea15ae7b810140e13b80743f636dfdadc2af049bb1467623ee26"
+      }
+    }
+  }
+}
