@@ -2,6 +2,8 @@
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
+**[Cooperative close with original channel scripts](research/mixed-bundle/)** · Both ProtocolBundle modes reproduce each 1,062-byte close. The original channel Type still rejects reversed signatures and a short payout.
+
 **[Script argument cost study](research/entry-frame/)** · The same funds Lock uses 4,096 fewer stack bytes and a 328-byte smaller ELF on a development compiler.
 
 **Experimental research.** The funds Lock has 9 paired Rust and CellScript CKB-VM cases. This is one component of Perun. Do not use these artifacts to control funds.

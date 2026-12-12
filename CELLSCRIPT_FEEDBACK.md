@@ -1,5 +1,11 @@
 # CellScript feedback 路 Perun
 
+## Distinguish assembly from external authorization 路 High 路 Verified boundary
+
+Replay [the mixed bundle](research/mixed-bundle/) on `c4a998a86` and `a624ca121`. Swapping the two state signatures changes witness 0 while preserving the CKB raw transaction hash and the 85-byte wallet witness. Both admission modes reproduce all 1,062 bytes for each alternative when supplied with its own commitments. The upstream channel Type rejects the swap with exit 18. Paying Bob 249 CKB instead of 250 also packs successfully with a new wallet signature and fails with exit 68. Stale slot commitments fail before packing in all cases.
+
+The behavior matches the funds Lock's limited scope. An interface that treats the bundle result as full external authorization would mislead callers. Surface the executing groups, require a separate check of external programs and bind any result to the exact signed bytes. Keep raw transport independent from native entry requirements. Do not add a synthetic entry to the funds placeholders.
+
 ## Script-only entry decoding 路 Medium 路 Candidate measured
 
 [The fixed-source study](research/entry-frame/) compares `c4a998a86` with its direct child `a624ca121`. The 32-byte channel reference needs no witness payload. Peak observed stack falls from 6,768 to 2,672 bytes. All nine verdicts and numeric exits agree between compilers. The remaining difference against Rust still needs measurement. Reproduce with `research/entry-frame/replay.sh /path/to/CellScript`. Retain the mixed decoder and its backing storage when an entry also has witness fields. The public compiler pin remains unchanged.
@@ -14,7 +20,7 @@ Reproduce with `./scripts/check.sh`, then compare the two measured groups for 鈥
 
 ## Evidence boundary 路 Medium 路 Open
 
-Run `./scripts/check.sh` and examine the [9 selected cases](docs/measurements.json). The independent checker accepts this artifact. The acceptance target also requires the complete original ABI, paired transactions, both assurance modes and a signed node replay. The nine isolated comparisons use a dummy Type. A [separate signed ledger run](docs/SIGNED_NODE.md) exercises the real upstream channel Type and Lock during opening, second funding and cooperative close. Independent channel program translation, virtual channels, tokens, dispute deadlines and the remaining lifecycle paths stay open.
+Run `./scripts/check.sh` and examine the [9 selected cases](docs/measurements.json). The independent checker accepts this artifact. The [two-mode study](research/mixed-bundle/) covers the funds Lock on cooperative close. The nine isolated comparisons use a dummy Type. A [separate signed ledger run](docs/SIGNED_NODE.md) exercises the real upstream channel Type and Lock during opening, second funding and cooperative close. Independent channel program translation, virtual channels, tokens, dispute deadlines and the remaining lifecycle paths stay open.
 
 Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
 
