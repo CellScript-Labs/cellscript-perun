@@ -14,4 +14,5 @@ jobs:
       - run: rustup toolchain install 1.92.0 --profile minimal --target riscv64imac-unknown-none-elf
       - run: rustup target add --toolchain 1.97.1 riscv64imac-unknown-none-elf
       - run: sudo apt-get update && sudo apt-get install -y clang llvm
+      - run: node research/entry-frame/compare.mjs
       - run: ./scripts/check.sh

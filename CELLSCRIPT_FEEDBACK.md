@@ -1,5 +1,13 @@
 # CellScript feedback · Perun
 
+## Script-only entry decoding · Medium · Candidate measured
+
+[The fixed-source study](research/entry-frame/) compares `c4a998a86` with its direct child `a624ca121`. The 32-byte channel reference needs no witness payload. Peak observed stack falls from 6,768 to 2,672 bytes. All nine verdicts and numeric exits agree between compilers. The remaining difference against Rust still needs measurement. Reproduce with `research/entry-frame/replay.sh /path/to/CellScript`. Retain the mixed decoder and its backing storage when an entry also has witness fields. The public compiler pin remains unchanged.
+
+## Shared build outputs · Medium · Reproduction procedure corrected
+
+When switching identical-version compiler path dependencies in a shared Cargo target, an initial control build deployed the 2,136-byte candidate while the fixture measured the 2,464-byte control. This invalidates a compiler comparison. We discarded the run, isolated build directories by revision and checked the SHA-256 of every measured funds ELF against the corresponding deployment. Use the paired replay above for the replacement records. This finding concerns the host build procedure.
+
 ## Funds Lock stack and diagnostics · Medium · Open
 
 Reproduce with `./scripts/check.sh`, then compare the two measured groups for “late channel” in [the rows](docs/measurements.json). The original uses 1,664 observed stack bytes and the translation 6,768. A smaller ELF and lower cycles are compatible with a larger stack frame. Investigate generic argument loading and loop frame layout before claiming memory parity. The trace also shows exit 77 versus 5 on a missing channel and 19 versus 25 on empty args. A caller interpreting Rust error numbers must adapt. Keep both error vocabularies with the corresponding deployment.
