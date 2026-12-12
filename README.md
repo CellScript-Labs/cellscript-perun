@@ -1,0 +1,41 @@
+# Perun in CellScript
+
+**Experimental research.** The funds Lock has 9 paired Rust and CellScript CKB-VM cases. This is one component of Perun. Do not use these artifacts to control funds.
+
+| Reference | Identity |
+| --- | --- |
+| Original project | [perun-network/perun-ckb-contract](https://github.com/perun-network/perun-ckb-contract) at [`1effe30f6a1ce24dc0b35c0ff33b492a87eb1958`](https://github.com/perun-network/perun-ckb-contract/tree/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958) |
+| Original authors | Perun Network, including Norbert Dzikowski, Jan Bormet, ravi0131, Ilja von Hoessle and Sophia Koehler · [Full upstream history](https://github.com/perun-network/perun-ckb-contract/commits/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958) |
+| Upstream license | The upstream README identifies Apache-2.0. The pin has no root LICENSE file |
+| New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
+| Compiler | [CellScript `1f465296`](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Edition 2027, authoring v14 |
+
+## Maintainer Invitation
+
+This repository is an independent CellScript implementation of the original protocol, developed as part of the CellScript Grand Translation Programme.
+
+We warmly invite the original authors and maintainers to claim this implementation, contribute to its development, or take over its long-term maintenance. Should the original team wish to adopt the project, we would be happy to arrange maintainer access, hand over maintenance responsibilities and, where mutually agreed, transfer the repository to their preferred GitHub organisation.
+
+We would also be happy to continue supporting the implementation through improvements to CellScript, its compiler and associated developer tools.
+
+Until such an arrangement is established, this repository remains an independent research implementation. It does not imply endorsement by or affiliation with the original protocol team.
+
+## What runs today
+
+The funds Lock accepts a 32-byte channel Type Script hash in its arguments. It scans all transaction inputs, skips untyped Cells and accepts a matching full Type hash. The paired harness runs the original Rust Lock and the CellScript Lock on the same nine scenario definitions.
+
+[CellScript source](src/funds.cell) · [Original entry](https://github.com/perun-network/perun-ckb-contract/blob/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958/contracts/perun-funds-lockscript/src/lib.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
+
+The dummy matching Type script isolates the funds predicate. It proves no channel state transition or participant authorization. The channel and virtual-channel Type and Lock programs, token handling, dispute deadlines and signed lifecycle remain open.
+
+## Reproduce
+
+On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools, Clang 16+ and LLVM tools. The first run needs network access.
+
+```bash
+rustup toolchain install 1.97.1 --profile minimal
+rustup target add --toolchain 1.97.1 riscv64imac-unknown-none-elf
+./scripts/check.sh
+```
+
+The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.

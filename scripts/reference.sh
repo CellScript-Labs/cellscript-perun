@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+root=$PWD
+ref=.deps/perun
+test -d .deps/cellscript || ./scripts/prepare.sh
+rev=$(cat upstream.rev)
+if [[ ! -e "$ref" ]]; then
+  git init -q "$ref"
+  git -C "$ref" fetch -q --depth 1 --no-tags https://github.com/perun-network/perun-ckb-contract.git "$rev"
+  git -C "$ref" checkout -q --detach FETCH_HEAD
+fi
+test "$(git -C "$ref" rev-parse HEAD)" = "$rev"
+test -z "$(git -C "$ref" status --porcelain --untracked-files=no)"
+cd "$ref"
+export RUSTUP_TOOLCHAIN=1.97.1
+unset CARGO_TARGET_DIR
+cargo fetch --locked --target riscv64imac-unknown-none-elf
+libc=$(echo "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/ckb-std-0.17.2/c/ckb-c-stdlib/libc)
+test -f "$libc/string.h"
+export CFLAGS_riscv64imac_unknown_none_elf="-DCKB_DECLARATION_ONLY -I$libc -I$libc/.. -ffreestanding -march=rv64imac -mabi=lp64"
+make -C contracts/perun-funds-lockscript TOP="$PWD" MODE=release BUILD_DIR=build CARGO_ARGS=--locked build
+mkdir -p "$root/target"
+cp build/perun-funds-lockscript "$root/target/upstream.elf"
+sha256sum "$root/target/upstream.elf"
