@@ -82,3 +82,7 @@ Pass empty args, a truncated channel hash and a full hash with no matching Type 
 ## 0.40 deployment identity · high migration impact
 
 Reproduce with [the signed replay](research/current/) at `b52e7e278`. The previous signed records bind a different executable. Keep their deployment identities and issue fresh signatures for the new deployment. The first Witness grew from 298 to 299 bytes. The channel close carries two DER signatures. Their lengths were 71 and 70 bytes in the control and 71 and 71 here. The 85-byte wallet slot and two empty Funds slots are unchanged. The node replay verifies both signatures. Keep these exact lengths local to each fixture.
+
+## Fixed-width follow-up
+
+The [fixed-width replay](research/authoring-v16/fixed/README.md) matches per-case VM costs on this entry. The general helper still needs separate cost work. The pinned authoring v16 results above remain available for comparison.
