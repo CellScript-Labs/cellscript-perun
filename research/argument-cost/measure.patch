@@ -1,0 +1,25 @@
+--- a/tests/replay.rs
++++ b/tests/replay.rs
+@@ -37,0 +38 @@
++    assert_eq!(observed.authoritative_cycles, observed.stepped_cycles);
+@@ -46,0 +48,5 @@
++        "tx_sha256": hex::encode(Sha256::digest(tx.data().as_slice())),
++        "packed": [hex::encode(tx.data().as_slice()), (tx.input_pts_iter().map(|point| {
++            let (output, data) = context.get_cell(&point).unwrap();
++            (hex::encode(output.as_slice()), hex::encode(data))
++        }).collect::<Vec<_>>())],
+@@ -79 +85,2 @@
+-        let previous = ctx.create_cell(input, Bytes::new());
++        let previous = packed::OutPoint::new([0x42; 32].pack(), u32::try_from(i).unwrap());
++        ctx.create_cell_with_out_point(previous.clone(), input, Bytes::new());
+@@ -128,0 +136 @@
++    assert_eq!(old, new, "the wrappers should compile to the same ELF");
+@@ -142,2 +150,6 @@
+-        let a = run(&old);
+-        let b = run(&new);
++        let mut a = run(&old);
++        let mut b = run(&new);
++        assert!(a["packed"].is_array());
++        assert_eq!(a, b, "{name}");
++        a.as_object_mut().unwrap().remove("packed");
++        b.as_object_mut().unwrap().remove("packed");

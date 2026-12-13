@@ -1,5 +1,7 @@
 # Perun in CellScript
 
+[Funds Lock argument checks](research/argument-cost/) preserve all nine numeric exits and produce the same ELF as the manual checks. Two local deployments replay the signed channel lifecycle.
+
 **[0.40 signed deployment](research/current/)** — The native Funds Lock closes the channel with the original Channel Type. Both SDKs also reconstruct the swapped and short-payment controls. Their Channel Type exits remain 18 and 68.
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
