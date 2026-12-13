@@ -1,0 +1,28 @@
+[
+  {
+    "entry": "src_funds.cell-unlock",
+    "sha256": "5e1e5a2ff60b0285a737f8d4cd762efe47cb428c81f4c9a30b74891548b76311",
+    "bytes": 2136,
+    "artifact": "ef6345eb98d41822ce04183255de5567a2658ee27c816b9f457365a83d0d27e6",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 10,
+    "plan": "db487d21b56dbefa63c0d325e5abe3c55a69a16053b389f8a80367f03af2c170",
+    "sites": [],
+    "passed": 3,
+    "skipped": 9
+  },
+  {
+    "entry": "research_failure-abi_source_src_funds.cell-unlock",
+    "sha256": "f659126178a9dcf54d3089a9838ef62b5703b86fce1f721c56c2063ac8cba7fd",
+    "bytes": 2792,
+    "artifact": "82326017bf15ebb2b43e997c77958b99a49f32d06ae261e316c5c9b4b6421ead",
+    "sameAsMigration": true,
+    "bytesDelta": 0,
+    "plans": 16,
+    "plan": "6a1fcd9b91ecb4c3851ed257278c1ee884628fe12b6fd205fc6cb8d49ef893ab",
+    "sites": [],
+    "passed": 3,
+    "skipped": 9
+  }
+]
