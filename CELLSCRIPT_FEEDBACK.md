@@ -86,3 +86,11 @@ Reproduce with [the signed replay](research/current/) at `b52e7e278`. The previo
 ## Fixed-width follow-up
 
 The [fixed-width replay](research/authoring-v16/fixed/README.md) matches per-case VM costs on this entry. The general helper still needs separate cost work. The pinned authoring v16 results above remain available for comparison.
+
+## Dual-mode admission · compiler 48f9aa41b
+
+The [paired SDK replay](research/dual-sdk/) checks the same frozen
+transactions against compiled-source and independent admission. Earlier
+driver assumptions must follow the measured entry and receipt pin.
+The new replay checks both complete proof and effect digests and
+preserves the native and external witness boundaries.

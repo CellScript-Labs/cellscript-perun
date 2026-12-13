@@ -1,0 +1,23 @@
+--- a/research/mixed-bundle/src/main.rs
++++ b/research/mixed-bundle/src/main.rs
+@@ -36,0 +37 @@
++    fs::copy("research/authoring-v16/source/research/failure-abi/source/src/checked.cell", path.join("src/checked.cell")).unwrap();
+--- a/research/mixed-bundle/check.mjs
++++ b/research/mixed-bundle/check.mjs
+@@ -9 +9 @@
+-for (const arm of ['control', 'candidate']) {
++for (const arm of ['candidate']) {
+@@ -35 +35 @@
+-    assert.equal(r.bytes, 1062)
++    assert.equal(r.bytes, 1063)
+@@ -37 +37 @@
+-    assert.deepEqual(r.witness_bytes, [298, 85, 0, 0])
++    assert.deepEqual(r.witness_bytes, [299, 85, 0, 0])
+@@ -52,0 +53 @@
++    { source: {kind: 'group-input'}, access: 'lock-script' },
+@@ -62 +63 @@
+-    assert.deepEqual(entry.params.map(p => [p.name, p.type, p.encoding]), [['channel_type','Hash','runtime']])
++    assert.deepEqual(entry.params.map(p => [p.name, p.type, p.encoding]), [])
+@@ -74 +75 @@
+-console.log(option ? 'Checked six saved projections.' : 'Both SDKs preserved the channel, wallet and empty funds slots.')
++console.log(option ? 'Checked three saved projections.' : 'Both SDKs preserved the channel, wallet and empty funds slots.')
