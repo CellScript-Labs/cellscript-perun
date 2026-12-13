@@ -1,0 +1,25 @@
+module perun::funds;
+
+error FundsError {
+    TotalSizeNotMatch = 13,
+    NoArgs = 19,
+    PctsNotFound = 77,
+}
+
+use cellscript::checked_bytes::{ByteStatus, lock_args};
+pub lock unlock() {
+    let first = source::group_input(0);
+    let status = lock_args(source::group_input_view(0), 32);
+    require status != ByteStatus::Empty else FundsError::NoArgs;
+    require status == ByteStatus::Ready else FundsError::TotalSizeNotMatch;
+    let channel_type = Hash::from_bytes(ckb::cell_lock_args32(first));
+    let count = ckb::cell_count(source::input(0));
+    for index in 0..count {
+        let cell = source::input(index);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == channel_type {
+            return true;
+        }
+    }
+    require false else FundsError::PctsNotFound;
+    true
+}

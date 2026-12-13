@@ -1,5 +1,9 @@
 # CellScript feedback · Perun
 
+## Authoring v16 · Measured cost regression
+
+9 paired VM cases retained every exit code. Total group cycles changed by 1.73%. The largest observed stack changed from 544 to 640 bytes. See the [pinned comparison and reproduction](research/authoring-v16/README.md). Keep the checked failure order while reducing decoder overhead before making any zero-cost claim.
+
 ## Distinguish assembly from external authorization · High · Verified boundary
 
 Replay [the mixed bundle](research/mixed-bundle/) on `c4a998a86` and `a624ca121`. Swapping the two state signatures changes witness 0 while preserving the CKB raw transaction hash and the 85-byte wallet witness. Both admission modes reproduce all 1,062 bytes for each alternative when supplied with its own commitments. The upstream channel Type rejects the swap with exit 18. Paying Bob 249 CKB instead of 250 also packs successfully with a new wallet signature and fails with exit 68. Stale slot commitments fail before packing in all cases.
