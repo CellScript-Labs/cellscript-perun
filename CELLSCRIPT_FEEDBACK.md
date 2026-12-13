@@ -74,3 +74,7 @@ The [shared issue candidate](https://github.com/CellScript-Labs/cellscript-cobui
 Pass empty args, a truncated channel hash and a full hash with no matching Type to the Funds Lock. Keep the size checks ahead of fixed-width decoding. A checked fixed-width accessor with a caller-selected rejection could avoid the second read.
 
 **Performance and maintenance.** The selected ELF grows by 168 bytes and accepted cycles rise by 2,487 in aggregate. Peak stack falls by 5,184 bytes. The strict no-increase target remains open. Measure each new precondition separately before claiming zero overhead. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.
+
+## 0.40 deployment identity · high migration impact
+
+Reproduce with [the signed replay](research/current/) at `b52e7e278`. The previous signed records bind a different executable. Keep their deployment identities and issue fresh signatures for the new deployment. The first Witness grew from 298 to 299 bytes. The channel close carries two DER signatures. Their lengths were 71 and 70 bytes in the control and 71 and 71 here. The 85-byte wallet slot and two empty Funds slots are unchanged. The node replay verifies both signatures. Keep these exact lengths local to each fixture.

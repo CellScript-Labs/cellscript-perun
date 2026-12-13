@@ -1,0 +1,167 @@
+[
+  {
+    "architect": "independent",
+    "bytes": 1063,
+    "changed_slots_rejected_per_mode": 4,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "native_inputs": [
+      2,
+      3
+    ],
+    "recipe": {
+      "actions": {
+        "close": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "first",
+            "script": {
+              "args": "0x1183867847f2ba20ff7c3444a3ca4facea84b485324c1fb6c675b7793d3bb98d",
+              "code_hash": "0xef6345eb98d41822ce04183255de5567a2658ee27c816b9f457365a83d0d27e6",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "channel",
+            "wallet",
+            "first",
+            "second"
+          ],
+          "outputs": [
+            "alice",
+            "bob"
+          ]
+        }
+      },
+      "roots": [
+        "close"
+      ]
+    },
+    "recorded_channel_type_exit": 0,
+    "sha256": "76da1ee0d88e3370c26983bcc04f98a711e20889f8638057a88cf0ff2954bc1c",
+    "step": "close",
+    "transaction": "0xbd4aa3fcffd7905f05944a8f90d911608f2f2200928ecb1d02806e64e32930c2",
+    "witness_bytes": [
+      299,
+      85,
+      0,
+      0
+    ],
+    "wrong_wallet_port_rejected_in_both_modes": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 1063,
+    "changed_slots_rejected_per_mode": 4,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "native_inputs": [
+      2,
+      3
+    ],
+    "recipe": {
+      "actions": {
+        "close": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "first",
+            "script": {
+              "args": "0x1183867847f2ba20ff7c3444a3ca4facea84b485324c1fb6c675b7793d3bb98d",
+              "code_hash": "0xef6345eb98d41822ce04183255de5567a2658ee27c816b9f457365a83d0d27e6",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "channel",
+            "wallet",
+            "first",
+            "second"
+          ],
+          "outputs": [
+            "alice",
+            "bob"
+          ]
+        }
+      },
+      "roots": [
+        "close"
+      ]
+    },
+    "recorded_channel_type_exit": 18,
+    "sha256": "06d18adeeab269483425e6a0610873f8600393f30229d38f9d0a7069aa67e327",
+    "step": "swapped",
+    "transaction": "0xbd4aa3fcffd7905f05944a8f90d911608f2f2200928ecb1d02806e64e32930c2",
+    "witness_bytes": [
+      299,
+      85,
+      0,
+      0
+    ],
+    "wrong_wallet_port_rejected_in_both_modes": true
+  },
+  {
+    "architect": "independent",
+    "bytes": 1063,
+    "changed_slots_rejected_per_mode": 4,
+    "compiler_artifacts": 1,
+    "developer": "compiled-source",
+    "native_inputs": [
+      2,
+      3
+    ],
+    "recipe": {
+      "actions": {
+        "close": {
+          "entry": {
+            "entry": {
+              "kind": "lock",
+              "name": "unlock"
+            },
+            "location": "input",
+            "port": "first",
+            "script": {
+              "args": "0x1183867847f2ba20ff7c3444a3ca4facea84b485324c1fb6c675b7793d3bb98d",
+              "code_hash": "0xef6345eb98d41822ce04183255de5567a2658ee27c816b9f457365a83d0d27e6",
+              "hash_type": "data2"
+            },
+            "script_role": "lock"
+          },
+          "inputs": [
+            "channel",
+            "wallet",
+            "first",
+            "second"
+          ],
+          "outputs": [
+            "alice",
+            "bob"
+          ]
+        }
+      },
+      "roots": [
+        "close"
+      ]
+    },
+    "recorded_channel_type_exit": 68,
+    "sha256": "6fda0ac1aa22c7d41779c66efdc56e34dff920fbbaa82e7cd662622d41de047c",
+    "step": "short",
+    "transaction": "0x04cf628389fc71adbf5ab95f192207d5b30e5d2dcd82a3a0b7c1d80f0ecfb876",
+    "witness_bytes": [
+      299,
+      85,
+      0,
+      0
+    ],
+    "wrong_wallet_port_rejected_in_both_modes": true
+  }
+]
