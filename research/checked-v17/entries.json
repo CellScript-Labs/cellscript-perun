@@ -1,0 +1,38 @@
+[
+  {
+    "path": "src/funds.cell",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "src_funds.cell-unlock",
+    "scope": "perun",
+    "bytes": 2464,
+    "elf": "9c6cfb7e31268a8bb199854dc80b8dc4e1570cd77a0bcd89f282551d5ba67a30",
+    "effects": "9fd5f4bd25a18558a6ff877bbcb0373e139dcba487294863b4a11321d5f16dc4",
+    "plans": 16,
+    "proof": "9cf5c65bc377d087be9210a23b9bf5244b820fb543cc2bf40d42ec4d1c76c3ea",
+    "selectors": "a4e8cdf3a577bfd7ed25e5919536085ce3b29d7f527be3bca21ea910bb68eb59",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "research/failure-abi/source/src/funds.cell",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "research_failure-abi_source_src_funds.cell-unlock",
+    "scope": "perun",
+    "bytes": 2464,
+    "elf": "9c6cfb7e31268a8bb199854dc80b8dc4e1570cd77a0bcd89f282551d5ba67a30",
+    "effects": "9fd5f4bd25a18558a6ff877bbcb0373e139dcba487294863b4a11321d5f16dc4",
+    "plans": 16,
+    "proof": "8600a9a6d440da2e7098420a040943cf2a49b9ce15b7d74d08ae568584fd8f4c",
+    "selectors": "a4e8cdf3a577bfd7ed25e5919536085ce3b29d7f527be3bca21ea910bb68eb59",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  }
+]

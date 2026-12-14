@@ -1,0 +1,4 @@
+9c6cfb7e31268a8bb199854dc80b8dc4e1570cd77a0bcd89f282551d5ba67a30  target/artifacts/funds.elf
+7ca5e48c31dc4cc768420f90f6f1814fe4e8c058e14659297fc85d82884daaf8  target/perun-channel-lockscript.elf
+87cc56cb63e21faee0ba7cdffc851af2eb73a35677e9d30de8b1a28d84bbc860  target/perun-channel-typescript.elf
+29279cb2b83daf37467de266004744576834fa05013aa79f2c8f609bbbc50fc4  target/upstream.elf
