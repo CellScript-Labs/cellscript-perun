@@ -1,0 +1,22 @@
+--- a/tests/replay.rs
++++ b/tests/replay.rs
+@@ -20,0 +21 @@
++include!("checked_pairs.rs");
+@@ -37,0 +39 @@
++    assert_eq!(observed.authoritative_cycles, observed.stepped_cycles);
+@@ -46,0 +49,8 @@
++        "instructions": vm.instructions.values().sum::<u64>(),
++        "ecalls": vm.syscalls.values().sum::<u64>(),
++        "syscalls": vm.syscalls,
++        "packed": hex::encode(tx.data().as_slice()),
++        "inputs": (tx.input_pts_iter().map(|point| {
++            let (output, data) = context.get_cell(&point).unwrap();
++            (hex::encode(output.as_slice()), hex::encode(data))
++        }).collect::<Vec<_>>()),
+@@ -67 +77 @@
+-    let op = ctx.deploy_cell(Bytes::copy_from_slice(elf));
++    let op = fixed_program(&mut ctx, elf);
+@@ -79 +89,2 @@
+-        let previous = ctx.create_cell(input, Bytes::new());
++        let previous = coordinate(0x42, u32::try_from(i).unwrap());
++        ctx.create_cell_with_out_point(previous.clone(), input, Bytes::new());

@@ -1,5 +1,9 @@
 # CellScript feedback · Perun
 
+## Typed Lock arguments · #149 and #150
+
+The [candidate](research/checked-bytes-v17/src/funds.cell) handles an empty argument before it binds a complete 32-byte channel identity. A retained helper can select only the Lock Script. The [comparison](research/checked-bytes-v17/) includes four cases with two simultaneous faults. Numeric exits, VM cost and SDK admission await execution.
+
 ## Default build on 0.40 · 2026-12-14
 
 The [funds Lock](src/funds.cell) reads the Script size once. Empty arguments return 19, a wrong length returns 13 and a missing input channel returns 77. The VM checks all nine numeric exits. Both [signed ledger runs](docs/SIGNED_NODE.md) used the upstream channel programs and rejected the isolated funds spend with 77. The [compiler pin](compiler.rev) also supplies the byte access library. The check script compares the vendored module with the compiler source. Earlier studies below refer to their recorded revisions.

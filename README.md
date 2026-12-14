@@ -1,5 +1,7 @@
 # Perun in CellScript
 
+[Typed Lock arguments on v17](research/checked-bytes-v17/) pair the manual reader, size predicates and a typed payload with the upstream Funds Lock. Execution and cost review are pending.
+
 [Signed replay on 0.40](research/checked-v17/) covers 2 entries and 32 proof records in each admission mode. Both modes passed 6 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
 **Default build at 3a591203** · The [funds Lock](src/funds.cell) reads the Script size once. Empty arguments return 19, a wrong length returns 13 and a missing input channel returns 77. The VM checks all nine numeric exits. Both [signed ledger runs](docs/SIGNED_NODE.md) used the upstream channel programs and rejected the isolated funds spend with 77.
