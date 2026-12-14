@@ -1,6 +1,6 @@
 # Perun in CellScript
 
-[Typed Lock arguments on v17](research/checked-bytes-v17/) pair the manual reader, size predicates and a typed payload with the upstream Funds Lock. Execution and cost review are pending.
+[Direct typed Lock arguments](research/direct-result-v17/) match the existing Funds Lock ELF on all 13 VM cases. The [record wrapper](research/checked-bytes-v17/) exceeded the original cost limits.
 
 [Signed replay on 0.40](research/checked-v17/) covers 2 entries and 32 proof records in each admission mode. Both modes passed 6 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 

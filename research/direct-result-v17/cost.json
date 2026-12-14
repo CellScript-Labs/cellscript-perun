@@ -1,0 +1,32 @@
+{
+  "upstream": {
+    "cycles": 480562,
+    "instructions": 180562,
+    "ecalls": 49,
+    "stack": 1664,
+    "elf": 36056
+  },
+  "manual": {
+    "cycles": 53526,
+    "instructions": 7210,
+    "ecalls": 66,
+    "stack": 544,
+    "elf": 2464
+  },
+  "before": {
+    "cycles": 53526,
+    "instructions": 7210,
+    "ecalls": 66,
+    "stack": 544,
+    "elf": 2464
+  },
+  "after": {
+    "cycles": 53526,
+    "instructions": 7210,
+    "ecalls": 66,
+    "stack": 544,
+    "elf": 2464
+  },
+  "increases": [],
+  "counters": []
+}

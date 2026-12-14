@@ -2,7 +2,12 @@
 
 ## Typed Lock arguments · #149 and #150
 
-The [candidate](research/checked-bytes-v17/src/funds.cell) handles an empty argument before it binds a complete 32-byte channel identity. A retained helper can select only the Lock Script. The [comparison](research/checked-bytes-v17/) includes four cases with two simultaneous faults. Numeric exits, VM cost and SDK admission await execution.
+The [direct result](research/direct-result-v17/) matches the manual and
+existing Funds programs byte for byte on compiler 26e10420. The 13
+cases preserve the first failure and the successful payload. Returning
+the same type inside a record still has a separate
+[negative cost result](research/checked-bytes-v17/). The default source
+and deployment evidence remain pinned independently.
 
 ## Default build on 0.40 · 2026-12-14
 

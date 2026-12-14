@@ -1,0 +1,20 @@
+--- a/src/checked.cell
++++ b/src/checked.cell
+@@ -14,0 +15 @@
++const ARGS32_END: u64 = SCRIPT_HEADER + 32;
+@@ -251,6 +252,6 @@
+-pub fn read_lock_args32(slot: SourceView) -> Read32 {
+-    let status = lock_args(slot, 32);
+-    if status != ByteStatus::Ready {
+-        return new Read32 { result: FixedBytes32::Error(status), };
+-    }
+-    return new Read32 { result: FixedBytes32::Value(ckb::cell_lock_args32(slot)), };
++// In this profile, the Lock is a canonical Script with a mandatory header.
++pub fn read_lock_args32(slot: SourceView) -> FixedBytes32 {
++    let size = ckb::cell_lock_size(slot);
++    if size <= SCRIPT_HEADER { return FixedBytes32::Error(ByteStatus::Empty); }
++    if size != ARGS32_END { return FixedBytes32::Error(ByteStatus::WrongLength); }
++    return FixedBytes32::Value(ckb::cell_lock_args32(slot));
+@@ -262 +263 @@
+-    if field == ByteField::LockArgs { return read_lock_args32(slot); }
++    if field == ByteField::LockArgs { return new Read32 { result: read_lock_args32(slot), }; }
