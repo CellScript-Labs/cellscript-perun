@@ -1,6 +1,6 @@
 # Attribution
 
-The [typed argument study](research/checked-bytes-v17/) includes the [CellScript byte library](https://github.com/CellScript-Labs/CellScript/blob/9701598a46f38d367c8e152f1c2dd7b8be141064/examples/checked-bytes/checked.cell) and adapts the MIT-licensed [Spore comparison](https://github.com/CellScript-Labs/cellscript-spore/tree/67c431e050c429543cd15ff3dc3a52b2827d51fb/research/checked-bytes-v17/). See the [CellScript MIT notice](licenses/CellScript-MIT).
+The [typed argument study](research/checked-bytes-v17/) includes the [CellScript byte library](https://github.com/CellScript-Labs/CellScript/blob/ecdb980f6aa275bb1df6ba03a6d614eec483c67f/examples/checked-bytes/checked.cell) and adapts the MIT-licensed [Spore comparison](https://github.com/CellScript-Labs/cellscript-spore/tree/67c431e050c429543cd15ff3dc3a52b2827d51fb/research/checked-bytes-v17/). See the [CellScript MIT notice](licenses/CellScript-MIT).
 
 The new code in this repository is licensed under [MIT](LICENSE). Existing works and external dependencies retain their own notices and terms.
 
