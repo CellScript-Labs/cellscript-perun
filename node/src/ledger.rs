@@ -75,7 +75,7 @@ impl Trial<'_> {
             a.alone(&opened)?,
             "Inputs[0].Lock",
             a.funds_index,
-            if translated { 5 } else { PCTSNotFound as i64 },
+            PCTSNotFound as i64,
         )?;
         let msg = Message::from_digest(a.ledger.digest());
         let sigs = [keys[0], keys[1]].map(|k| Secp256k1::new().sign_ecdsa(&msg, &k).serialize_der().to_vec());

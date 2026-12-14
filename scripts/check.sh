@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ./scripts/prepare.sh
+cmp .deps/cellscript/examples/checked-bytes/checked.cell src/checked.cell
 ./scripts/reference.sh
 cargo run --locked
 cargo test --locked --tests -- --test-threads=1

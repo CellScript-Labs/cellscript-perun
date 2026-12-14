@@ -1,5 +1,7 @@
 # Perun in CellScript
 
+**Default build at 3a591203** · The [funds Lock](src/funds.cell) reads the Script size once. Empty arguments return 19, a wrong length returns 13 and a missing input channel returns 77. The VM checks all nine numeric exits. Both [signed ledger runs](docs/SIGNED_NODE.md) used the upstream channel programs and rejected the isolated funds spend with 77.
+
 [Funds Lock argument checks](research/argument-cost/) preserve all nine numeric exits and produce the same ELF as the manual checks. Two local deployments replay the signed channel lifecycle.
 
 **[0.40 signed deployment](research/current/)** — The native Funds Lock closes the channel with the original Channel Type. Both SDKs also reconstruct the swapped and short-payment controls. Their Channel Type exits remain 18 and 68.
@@ -12,7 +14,7 @@
 
 **Experimental research.** The funds Lock has 9 paired Rust and CellScript CKB-VM cases. This is one component of Perun. Do not use these artifacts to control funds.
 
-**[0.40 Failure ABI experiment](research/failure-abi/)** · 9/9 paired verdicts and numeric exits agree, including 6 rejections. The public baseline below remains pinned for independent reproduction.
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 9/9 paired verdicts and numeric exits agree, including 6 rejections. The default replay now enforces the same exits.
 
 | Reference | Identity |
 | --- | --- |
@@ -20,7 +22,7 @@
 | Original authors | Perun Network, including Norbert Dzikowski, Jan Bormet, ravi0131, Ilja von Hoessle and Sophia Koehler · [Full upstream history](https://github.com/perun-network/perun-ckb-contract/commits/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958) |
 | Upstream license | The upstream README identifies Apache-2.0. The pin has no root LICENSE file |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `1f465296`](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Edition 2027, authoring v14 |
+| Compiler | [CellScript `3a591203`](https://github.com/CellScript-Labs/CellScript/commit/3a591203b1dd66e632439035bbca6881fe8bfe58), Edition 2027, authoring v16 |
 
 ## Maintainer Invitation
 

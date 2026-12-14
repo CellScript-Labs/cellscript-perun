@@ -33,7 +33,7 @@ fn write(path: &Path, data: &Value) {
 }
 fn freeze(path: &Path, network: &Value) {
     fs::create_dir_all(path.join("src")).unwrap();
-    fs::copy("src/funds.cell", path.join("src/main.cell")).unwrap();
+    fs::copy("research/failure-abi/control-source/src/funds.cell", path.join("src/main.cell")).unwrap();
     let genesis = network["genesis_hash"].as_str().unwrap();
     fs::write(
         path.join("Cell.toml"),

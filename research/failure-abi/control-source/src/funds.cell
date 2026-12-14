@@ -1,0 +1,18 @@
+module perun::funds;
+
+// The complete Type Script hash is the only Lock argument.
+// An untyped input cannot authorize a spend, even for an all-zero argument.
+lock unlock(lock_args channel_type: Hash) {
+    let mut authorized = false;
+    let count = ckb::cell_count(source::input(0));
+    for index in 0..count {
+        let cell = source::input(index);
+        if ckb::cell_has_type(cell) {
+            if ckb::cell_type_hash(cell) == channel_type {
+                authorized = true;
+            }
+        }
+    }
+    require authorized;
+    true
+}

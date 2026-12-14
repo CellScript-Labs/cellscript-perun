@@ -1,5 +1,9 @@
 # CellScript feedback · Perun
 
+## Default build on 0.40 · 2026-12-14
+
+The [funds Lock](src/funds.cell) reads the Script size once. Empty arguments return 19, a wrong length returns 13 and a missing input channel returns 77. The VM checks all nine numeric exits. Both [signed ledger runs](docs/SIGNED_NODE.md) used the upstream channel programs and rejected the isolated funds spend with 77. The [compiler pin](compiler.rev) also supplies the byte access library. The check script compares the vendored module with the compiler source. Earlier studies below refer to their recorded revisions.
+
 ## Script argument cost on 0.40
 
 At [522454a41](research/argument-cost/compiler.rev), the two size predicates compile to the same 2,632-byte ELF as the explicit guard sequence. All nine packed pairs match, including exits 19, 13 and 77. A full decoder is still appropriate when callers need distinct status values.

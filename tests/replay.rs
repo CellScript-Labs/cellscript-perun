@@ -114,6 +114,7 @@ fn funds_lock_replay() {
         eprintln!("case {name}");
         let a = execute(&original, types, args, output, accept);
         let b = execute(elf, types, args, output, accept);
+        assert_eq!(b["exit"], a["exit"], "{name}");
         assert_eq!(a["tx_bytes"], b["tx_bytes"]);
         rows.push(json!({"name":name, "input_types":types, "args_len":args,
             "output_match":output, "accept":accept, "upstream":a, "cellscript":b}));

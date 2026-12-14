@@ -14,9 +14,9 @@ A shared setup under the integration miner Lock deploys all four binaries and fu
 
 | Step | Original cycles | CellScript funds Lock configuration cycles |
 | --- | ---: | ---: |
-| Alice opens the ledger | 3,011,703 | 3,007,782 |
-| Bob completes funding | 2,652,808 | 2,643,163 |
-| Alice submits the joint close | 12,903,542 | 12,856,539 |
+| Alice opens the ledger | 3,022,023 | 2,979,964 |
+| Bob completes funding | 2,626,329 | 2,632,181 |
+| Alice submits the joint close | 12,928,688 | 12,894,759 |
 
 The table gives whole-transaction dry-run cycles verified by offline Script execution. Only the close consumes funds Cells and invokes the funds Lock. Differences during opening and funding include changes to Script identities, outpoints and signature inputs. None of these deltas isolates compiler performance.
 
@@ -35,7 +35,7 @@ Each signed negative alternative is signed for its altered transaction. The isol
 | Start at version one | Channel Type | 59 | 59 |
 | Fund only 199 CKB | Channel Type | 46 | 46 |
 | Spend as a nonparticipant | Channel Lock | 26 | 26 |
-| Spend funds without a channel | Funds Lock | 77 | 5 |
+| Spend funds without a channel | Funds Lock | 77 | 77 |
 | Reverse the state signatures | Channel Type | 18 | 18 |
 | Pay Bob only 249 CKB | Channel Type | 68 | 68 |
 

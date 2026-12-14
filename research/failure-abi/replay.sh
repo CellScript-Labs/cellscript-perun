@@ -63,7 +63,7 @@ git -C "$root" archive "$base" | tar -x -C "$node_dir"
 cd "$node_dir"
 git init --quiet
 export CARGO_TARGET_DIR="$node_dir/target"
-ln -s "$root/.deps" .deps
+"$root/scripts/study-deps.sh" "$root"
 mkdir -p target/artifacts
 cp "$trial"/target/*.elf target/
 cp "$trial"/target/artifacts/*.elf target/artifacts/

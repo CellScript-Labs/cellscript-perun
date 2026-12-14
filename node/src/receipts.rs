@@ -91,7 +91,7 @@ fn verify_leg(ctx: &mut Vm, trial: &Trial<'_>, run: &Value, translated: bool) ->
             None,
             "Inputs[0].Lock",
             a.funds_index,
-            if translated { 5 } else { PCTSNotFound as i64 },
+            PCTSNotFound as i64,
         ),
         (
             "reversed state signatures",

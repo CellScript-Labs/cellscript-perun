@@ -1,6 +1,6 @@
 {
   "upstream": "1effe30f6a1ce24dc0b35c0ff33b492a87eb1958",
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "3a591203b1dd66e632439035bbca6881fe8bfe58",
   "files": {
     "signed.json": {
       "/cellscript/closed": {
@@ -39,7 +39,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "51ea83a64ba2792434c10a9a9640f3fd732e21f028aa4a062e2c393138e8c865"
+        "sha256": "5ece09163339a1c55ab0c0e4402d6626d0459d0d0310fdc1ff30f6644b0ceca8"
       },
       "/cellscript/funded": {
         "input_count": 2,
@@ -71,7 +71,7 @@
             "output_type": null
           }
         ],
-        "sha256": "7e6d2111bf42917f2ec8b27f7c9c93b8c2b89f5cb847c9e9b215d00ef428849e"
+        "sha256": "c5b1b532fec1bb4cb50fa93655dec3ec920a10a5cf15aaacf96df4605e7f7f5e"
       },
       "/cellscript/opened": {
         "input_count": 1,
@@ -94,7 +94,7 @@
             "output_type": null
           }
         ],
-        "sha256": "9241f6a0f6b8852efd19e1feb60384ce69be8d3966c222122466a59d271f199f"
+        "sha256": "0fbd1fe523327bbadbbda806ef90d4bcb5c899e07d61d936fd9b93b5b48a0d05"
       },
       "/deployment": {
         "input_count": 135,
@@ -137,7 +137,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "db8f8eef668ecb84e8138b380bfb07c48223440b66321aeedc84b2bea33d499d"
+        "sha256": "a9f0c51a937b6bd30ba56e3363c9256d70581e4b710ff6c89c295aed3953ddae"
       },
       "/original/funded": {
         "input_count": 2,
@@ -169,7 +169,7 @@
             "output_type": null
           }
         ],
-        "sha256": "11733109db11394ae49695ea092b7ed1a9b5455f23d189300f5eb5e1e0020f61"
+        "sha256": "2a8bbafdb20c1453d26876cad05f7eb5f40ba844b2a3b81312b8d142b74de176"
       },
       "/original/opened": {
         "input_count": 1,
@@ -192,7 +192,7 @@
             "output_type": null
           }
         ],
-        "sha256": "b73235fec855ea15ae7b810140e13b80743f636dfdadc2af049bb1467623ee26"
+        "sha256": "dc203272047d1119accb6f15b246f0329083ebb1ef8e14ca4b8d47c8e8a14457"
       }
     }
   }
