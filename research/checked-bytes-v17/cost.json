@@ -1,0 +1,314 @@
+{
+  "upstream": {
+    "cycles": 480562,
+    "instructions": 180562,
+    "ecalls": 49,
+    "stack": 1664,
+    "elf": 36056
+  },
+  "manual": {
+    "cycles": 53526,
+    "instructions": 7210,
+    "ecalls": 66,
+    "stack": 544,
+    "elf": 2464
+  },
+  "before": {
+    "cycles": 53526,
+    "instructions": 7210,
+    "ecalls": 66,
+    "stack": 544,
+    "elf": 2464
+  },
+  "after": {
+    "cycles": 86461,
+    "instructions": 22411,
+    "ecalls": 66,
+    "stack": 1088,
+    "elf": 3256
+  },
+  "increases": [
+    {
+      "name": "matching funds input",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 6320,
+      "candidate": 9183
+    },
+    {
+      "name": "matching funds input",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 544,
+      "candidate": 1088
+    },
+    {
+      "name": "unlock",
+      "key": "elf_bytes",
+      "control": "manual",
+      "baseline": 2464,
+      "candidate": 3256
+    },
+    {
+      "name": "late channel",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 9258,
+      "candidate": 12121
+    },
+    {
+      "name": "late channel",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 544,
+      "candidate": 1088
+    },
+    {
+      "name": "two channels",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 7994,
+      "candidate": 10857
+    },
+    {
+      "name": "two channels",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 544,
+      "candidate": 1088
+    },
+    {
+      "name": "no types",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 6292,
+      "candidate": 9155
+    },
+    {
+      "name": "no types",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 544,
+      "candidate": 1088
+    },
+    {
+      "name": "decoy",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 6960,
+      "candidate": 9823
+    },
+    {
+      "name": "decoy",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 544,
+      "candidate": 1088
+    },
+    {
+      "name": "output only",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 5157,
+      "candidate": 8020
+    },
+    {
+      "name": "output only",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 544,
+      "candidate": 1088
+    },
+    {
+      "name": "empty args",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 1645,
+      "candidate": 4246
+    },
+    {
+      "name": "empty args",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 416,
+      "candidate": 1072
+    },
+    {
+      "name": "short args",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 1651,
+      "candidate": 3762
+    },
+    {
+      "name": "short args",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 416,
+      "candidate": 1072
+    },
+    {
+      "name": "long args",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 1651,
+      "candidate": 3762
+    },
+    {
+      "name": "long args",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 416,
+      "candidate": 1072
+    },
+    {
+      "name": "decoy and 0 argument bytes",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 1645,
+      "candidate": 4246
+    },
+    {
+      "name": "decoy and 0 argument bytes",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 416,
+      "candidate": 1072
+    },
+    {
+      "name": "decoy and 1 argument bytes",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 1651,
+      "candidate": 3762
+    },
+    {
+      "name": "decoy and 1 argument bytes",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 416,
+      "candidate": 1072
+    },
+    {
+      "name": "decoy and 31 argument bytes",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 1651,
+      "candidate": 3762
+    },
+    {
+      "name": "decoy and 31 argument bytes",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 416,
+      "candidate": 1072
+    },
+    {
+      "name": "decoy and 33 argument bytes",
+      "key": "group_cycles",
+      "control": "manual",
+      "baseline": 1651,
+      "candidate": 3762
+    },
+    {
+      "name": "decoy and 33 argument bytes",
+      "key": "stack_bytes",
+      "control": "manual",
+      "baseline": 416,
+      "candidate": 1072
+    }
+  ],
+  "counters": [
+    {
+      "name": "matching funds input",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 1202,
+      "candidate": 2539
+    },
+    {
+      "name": "late channel",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 1436,
+      "candidate": 2773
+    },
+    {
+      "name": "two channels",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 1300,
+      "candidate": 2637
+    },
+    {
+      "name": "no types",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 946,
+      "candidate": 2283
+    },
+    {
+      "name": "decoy",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 1028,
+      "candidate": 2365
+    },
+    {
+      "name": "output only",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 870,
+      "candidate": 2207
+    },
+    {
+      "name": "empty args",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 59,
+      "candidate": 1261
+    },
+    {
+      "name": "short args",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 62,
+      "candidate": 1017
+    },
+    {
+      "name": "long args",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 62,
+      "candidate": 1017
+    },
+    {
+      "name": "decoy and 0 argument bytes",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 59,
+      "candidate": 1261
+    },
+    {
+      "name": "decoy and 1 argument bytes",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 62,
+      "candidate": 1017
+    },
+    {
+      "name": "decoy and 31 argument bytes",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 62,
+      "candidate": 1017
+    },
+    {
+      "name": "decoy and 33 argument bytes",
+      "key": "instructions",
+      "control": "manual",
+      "baseline": 62,
+      "candidate": 1017
+    }
+  ]
+}
