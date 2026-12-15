@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: MIT
+module perun::channel;
+
+error ChannelLockError {
+    InvalidConstants = -1,
+    NotParticipant = 26,
+    LockHasArgs = 63,
+    MissingChannelType = 77,
+}
+use cellscript::checked_bytes::{type_arg_byte, script_args_exact};
+
+// ChannelConstants and ChannelParameters both have seven fields.
+// All offsets are relative to their own Molecule table.
+const SCRIPT_HEADER: u64 = 53;
+const HEADER: u64 = 8 * 4;
+const DIGEST: u64 = encoded_size::<Hash>();
+const CAPACITY: u64 = encoded_size::<u64>();
+const PARTY_HEADER: u64 = 5 * 4;
+const UNLOCK: u64 = PARTY_HEADER + DIGEST + CAPACITY;
+const PUBLIC_KEY: u64 = UNLOCK + DIGEST;
+const PARTY: u64 = PUBLIC_KEY + 33;
+const NONCE: u64 = HEADER + 2 * PARTY;
+const APP: u64 = NONCE + DIGEST + CAPACITY;
+const FLAG: u64 = 4 + 1;
+const TOKEN: u64 = DIGEST + 4;
+const CONSTANTS_TAIL: u64 = 2 * (DIGEST + 1) + CAPACITY + TOKEN;
+
+fn word(cell: SourceView, start: u64) -> u64 {
+    return type_arg_byte(cell, start)
+        + type_arg_byte(cell, start + 1) * 256
+        + type_arg_byte(cell, start + 2) * 65536
+        + type_arg_byte(cell, start + 3) * 16777216;
+}
+
+fn participant(cell: SourceView, start: u64) -> bool {
+    return word(cell, start) == PARTY
+        && word(cell, start + 4) == PARTY_HEADER
+        && word(cell, start + 8) == PARTY_HEADER + DIGEST
+        && word(cell, start + 12) == UNLOCK
+        && word(cell, start + 16) == PUBLIC_KEY;
+}
+
+// Validate the entire reader before inspecting either participant. An
+// optional Bytes value may be absent or present with a zero-length body.
+fn constants(cell: SourceView) -> bool {
+    let size = ckb::cell_type_size(cell);
+    if size < SCRIPT_HEADER + HEADER + APP + 2 * FLAG + CONSTANTS_TAIL {
+        return false;
+    }
+    let total = word(cell, 0);
+    if !script_args_exact(size, total) || word(cell, 4) != HEADER {
+        return false;
+    }
+    let tail = total - CONSTANTS_TAIL;
+    let lock_code = tail + DIGEST + 1 + CAPACITY;
+    if word(cell, 8) != tail || word(cell, 12) != tail + DIGEST
+        || word(cell, 16) != tail + DIGEST + 1 || word(cell, 20) != lock_code
+        || word(cell, 24) != lock_code + DIGEST || word(cell, 28) != total - TOKEN {
+        return false;
+    }
+    let params = tail - HEADER;
+    let flags = params - 2 * FLAG;
+    if word(cell, HEADER) != params || word(cell, HEADER + 4) != HEADER
+        || word(cell, HEADER + 8) != HEADER + PARTY
+        || word(cell, HEADER + 12) != NONCE || word(cell, HEADER + 16) != NONCE + DIGEST
+        || word(cell, HEADER + 20) != APP || word(cell, HEADER + 24) != flags
+        || word(cell, HEADER + 28) != flags + FLAG {
+        return false;
+    }
+    let bytes = flags - APP;
+    if bytes != 0 && (bytes < 4 || word(cell, HEADER + APP) != bytes - 4) {
+        return false;
+    }
+    return word(cell, tail - 2 * FLAG) <= 1 && word(cell, tail - FLAG) <= 1
+        && participant(cell, HEADER + HEADER)
+        && participant(cell, HEADER + HEADER + PARTY);
+}
+
+fn matches(cell: SourceView, start: u64, lock_hash: Hash) -> bool {
+    let bytes = lock_hash.0;
+    for i in 0..DIGEST {
+        if type_arg_byte(cell, start + UNLOCK + i) != bytes[i] as u64 {
+            return false;
+        }
+    }
+    return true;
+}
+
+fn authorized(cell: SourceView, count: u64) -> bool {
+    for index in 0..count {
+        let lock_hash = ckb::cell_lock_hash(source::input(index));
+        if matches(cell, HEADER + HEADER, lock_hash)
+            || matches(cell, HEADER + HEADER + PARTY, lock_hash) {
+            return true;
+        }
+    }
+    return false;
+}
+
+pub lock unlock() {
+    let first = source::group_input(0);
+    require ckb::cell_lock_args_empty(first) else ChannelLockError::LockHasArgs;
+    let group = ckb::cell_count(first);
+    let inputs = ckb::cell_count(source::input(0));
+    for i in 0..group {
+        let cell = source::group_input_view(i);
+        require ckb::cell_has_type(cell) else ChannelLockError::MissingChannelType;
+        require constants(cell) else ChannelLockError::InvalidConstants;
+        require authorized(cell, inputs) else ChannelLockError::NotParticipant;
+    }
+    true
+}

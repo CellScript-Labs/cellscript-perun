@@ -84,7 +84,7 @@ fn verify_leg(ctx: &mut Vm, trial: &Trial<'_>, run: &Value, translated: bool) ->
     let cases = [
         ("nonzero start version", a.open(1)?, Some((0, alice)), "Outputs[0].Type", 1, StartWithNonZeroVersion as i64),
         ("short second funding", a.fund(opened, 1, 199)?, Some((1, bob)), "Inputs[0].Type", 1, OwnFundingNotInOutputs as i64),
-        ("nonparticipant", a.fund(opened, 2, 200)?, Some((1, outsider)), "Inputs[0].Lock", 0, NotParticipant as i64),
+        ("nonparticipant", a.fund(opened, 2, 200)?, Some((1, outsider)), "Inputs[0].Lock", a.channel_index, NotParticipant as i64),
         (
             "funds without channel",
             a.alone(opened)?,

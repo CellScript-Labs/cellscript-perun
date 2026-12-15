@@ -1,22 +1,22 @@
 # Two-party CKB ledger on a disposable node
 
-The [saved transactions](signed.json) use the [CKB 0.207.0 integration chain](https://github.com/nervosnetwork/ckb/commit/f7fa4436737756f97a24e254f22c13a36316ecea). Only the funds Lock changes implementation. Both arms execute the original [channel Lock](https://github.com/perun-network/perun-ckb-contract/tree/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958/contracts/perun-channel-lockscript) and [channel Type](https://github.com/perun-network/perun-ckb-contract/tree/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958/contracts/perun-channel-typescript). The original participant signatures, payment Script hashes and Molecule state formats remain in use.
+The [saved transactions](signed.json) use the [CKB 0.207.0 integration chain](https://github.com/nervosnetwork/ckb/commit/f7fa4436737756f97a24e254f22c13a36316ecea). The translated arm deploys the [Channel Lock](../src/channel.cell) and [Funds Lock](../src/funds.cell) with the original channel Type. The Rust arm uses all three upstream scripts. The original participant signatures, payment Script hashes and Molecule state formats remain in use.
 
 ## Reproduction
 
 From a clean clone, follow the [prerequisites](../README.md). Run `./scripts/check.sh` for offline receipt verification after the pinned builds. To start a fresh chain, run `./scripts/node.sh`. Set `CKB_BIN` to an executable built from [the exact node revision](../node/ckb.rev) or install Rust 1.95.0 and the CKB build prerequisites for the automatic local build. Every live run uses new ephemeral keys. The script prints its local evidence directory. No wallet, remote endpoint or real funds are required.
 
-[Reference compilation](../scripts/reference.sh) retains Rust 1.97.1 for the funds Lock and uses 1.92.0 for the two channel scripts. Rust 1.97.1 failed RISC-V instruction selection for AtomicLoadAdd during the channel Type build. The channel Lock and Type ELFs measure 53,616 and 232,952 bytes. The funds ELFs measure 36,056 bytes for the original and 2,464 for the translation. This mixed build keeps the isolation study comparable. The programs use data2 in this experiment. Deployment on a different chain or with a different code hash needs its own review.
+[Reference compilation](../scripts/reference.sh) retains Rust 1.97.1 for the funds Lock and uses 1.92.0 for the two channel scripts. Rust 1.97.1 failed RISC-V instruction selection for AtomicLoadAdd during the channel Type build. The translated channel Lock measures 5,288 bytes. The upstream channel Lock and Type ELFs measure 53,616 and 232,952 bytes. The funds ELFs measure 36,056 bytes for the original and 2,464 for the translation. This mixed build keeps the isolation study comparable. The programs use data2 in this experiment. Deployment on a different chain or with a different code hash needs its own review.
 
 ## Transaction and state signatures
 
-A shared setup under the integration miner Lock deploys all four binaries and funds disjoint participant inputs for each arm. Alice, Bob and an outsider receive 1,502, 402 and 402 CKB respectively in each arm. The outsider participates only in a negative control. Each successful step below pays one CKB in fees.
+A shared setup under the integration miner Lock deploys five binaries and funds disjoint participant inputs for each arm. Alice, Bob and an outsider receive 1,502, 402 and 402 CKB respectively in each arm. The outsider participates only in a negative control. Each successful step below pays one CKB in fees.
 
-| Step | Original cycles | CellScript funds Lock configuration cycles |
+| Step | Original cycles | CellScript channel and funds Locks cycles |
 | --- | ---: | ---: |
-| Alice opens the ledger | 3,022,023 | 2,979,964 |
-| Bob completes funding | 2,626,329 | 2,632,181 |
-| Alice submits the joint close | 12,928,688 | 12,894,759 |
+| Alice opens the ledger | 3,006,063 | 3,014,891 |
+| Bob completes funding | 2,631,387 | 2,594,168 |
+| Alice submits the joint close | 12,948,709 | 12,827,786 |
 
 The table gives whole-transaction dry-run cycles verified by offline Script execution. Only the close consumes funds Cells and invokes the funds Lock. Differences during opening and funding include changes to Script identities, outpoints and signature inputs. None of these deltas isolates compiler performance.
 
@@ -41,4 +41,4 @@ Each signed negative alternative is signed for its altered transaction. The isol
 
 Offline replay restores the redacted code from independently built files, checks the stored data and transaction hashes, reconstructs each transaction, recovers the secp256k1 signers and verifies both final-state signatures. Tests change code identity, signature order, opening witnesses, rejection evidence and control count. The [live run](../node/src/chain.rs) also checks pool submission, inclusion, witnesses, new live outputs and consumption of previous inputs. Saved receipts alone cannot establish independent inclusion.
 
-The paired observations do not establish full equivalence. Disputes, deadlines, tokens, virtual channels, independent channel-script translation and both ProtocolBundle acceptance modes remain open.
+The paired observations do not establish full equivalence. Disputes, deadlines, tokens, virtual channels, channel Type translation and both ProtocolBundle acceptance modes remain open.

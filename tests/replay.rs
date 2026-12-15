@@ -44,6 +44,8 @@ fn observe(
         "elf_sha256": vm.program_sha256, "elf_bytes": elf.len(),
         "exit": observed.exit_code, "group_cycles": observed.authoritative_cycles,
         "stack_bytes": vm.observed_stack_bytes, "touched_bytes": vm.touched_guest_page_bytes,
+        "instructions": vm.instructions.values().sum::<u64>(), "syscalls": vm.syscalls.values().sum::<u64>(),
+        "witness_payload_bytes": tx.witnesses().into_iter().map(|v| v.raw_data().len()).sum::<usize>(),
         "tx_bytes": tx.data().as_slice().len(), "script_hash": hex::encode(script.calc_script_hash().as_slice()),
     })
 }
@@ -121,3 +123,8 @@ fn funds_lock_replay() {
     }
     save(rows);
 }
+
+#[path = "support/channel.rs"]
+mod channel;
+#[path = "support/token.rs"]
+mod token;

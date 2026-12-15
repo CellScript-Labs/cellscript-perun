@@ -26,7 +26,7 @@ sha256sum "$root/target/upstream.elf"
 
 # The upstream channel Type needs the earlier RISC-V toolchain.
 export RUSTUP_TOOLCHAIN=1.92.0
-for name in perun-channel-lockscript perun-channel-typescript; do
+for name in perun-channel-lockscript perun-channel-typescript perun-vchannel-lockscript sample-udt; do
   make -C "contracts/$name" TOP="$PWD" CUSTOM_RUSTFLAGS="-C debug-assertions --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo" MODE=release BUILD_DIR=build CARGO_ARGS=--locked build
   cp "build/$name" "$root/target/$name.elf"
   sha256sum "$root/target/$name.elf"

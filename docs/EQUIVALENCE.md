@@ -1,4 +1,4 @@
-# Perun evidence · 2026-12-14
+# Perun evidence · 2026-12-15
 
 ## Reference and coverage
 
@@ -12,22 +12,22 @@ The reference uses Rust, ckb-std, perun-common and C BLAKE2b bindings. The scrip
 
 ## Experiment
 
-Run `./scripts/check.sh` on Linux x86-64. The pinned compiler is `3a591203`, Rust is 1.97.1. Cargo.lock selects ckb-testtool 1.1.1, ckb-script 1.1.0 and ckb-vm 0.24.14. [The fixture](../tests/replay.rs) constructs deterministic cells, code dependencies and witnesses. It checks whole-transaction Script verification and independently replays the selected Lock group. Reports require equal scheduler and traced cycles and exits, and verify the exact executing ELF by SHA-256. Each group has one VM and a 100,000,000-cycle measurement ceiling.
+Run `./scripts/check.sh` on Linux x86-64. The pinned compiler is `ff66ab05`, Rust is 1.97.1. Cargo.lock selects ckb-testtool 1.1.1, ckb-script 1.1.0 and ckb-vm 0.24.14. [The fixture](../tests/replay.rs) constructs deterministic cells, code dependencies and witnesses. It checks whole-transaction Script verification and independently replays the selected Lock group. Reports require equal scheduler and traced cycles and exits, and verify the exact executing ELF by SHA-256. Each group has one VM and a 100,000,000-cycle measurement ceiling.
 
 [The original build](../scripts/reference.sh) uses upstream Cargo.lock and the upstream release Makefile with its default debug assertions and target features. This run used Clang and LLVM 23.1.5. The reference SHA-256 is `29279cb2b83daf37467de266004744576834fa05013aa79f2c8f609bbbc50fc4`. Remapping the Cargo home to `/cargo` stabilizes paths embedded by Rust. Code identities change across the paired transactions. Input types in the JSON use 0 for absent, 1 for the expected channel and 2 for a decoy. The first input carries the funds Lock. Other Locks and test Type scripts use ckb-testtool's always-success ELF.
 
-[Recorded rows](measurements.json) contain 9 cases with 3 expected accepts and 6 expected rejections. The test checks all rows against the tracked results. The CellScript source has 23 physical lines excluding blanks and full-line comments. Source length does not measure development time.
+[Recorded rows](measurements.json) contain 9 cases with 3 expected accepts and 6 expected rejections. The test checks all rows against the tracked results.
 
 | Program | ELF bytes | Code cell CKB | Accept cycles, sum | Reject cycles, sum | Peak stack bytes | Peak touched bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Original Rust | 36056 | 36117 | 162285 | 232204 | 1664 | 581632 |
-| CellScript | 2,632 | 2,693 | 26,252 | 24,320 | 544 | 12,288 |
+| CellScript | 2464 | 2525 | 23572 | 23356 | 544 | 12288 |
 
 The stack measurement is maximum displacement after argv setup. Touched memory counts distinct 4 KiB guest pages including initialization and syscalls. Neither is host RSS or a worst-case bound. The code cell estimate uses CKB occupied capacity for the measured bytes, a Lock with 20 argument bytes and no Type. It excludes transaction fees and upgrade infrastructure. The measurements cover only the listed inputs. All nine verdicts, numeric exits and transaction sizes agree. These build configurations do not isolate a pure compiler effect.
 
 ## Acceptance boundary
 
-The nine isolated comparisons use a dummy Type. A [separate signed ledger run](SIGNED_NODE.md) exercises the real upstream channel Type and Lock during opening, second funding and cooperative close. Independent channel program translation, virtual channels, tokens, dispute deadlines and the remaining lifecycle paths stay open.
+The [signed ledger](SIGNED_NODE.md) uses the upstream channel Type in both arms. The [channel](channel.json), [virtual Lock](virtual.json) and [sample UDT](token.json) fixtures compare the same execution metrics and exact exits. Witness payload bytes exclude Molecule vector framing. Serialized transaction size includes that framing.
 
 The independent checker admits structural artifact evidence. Strict ProofPlan issue counts are metadata checks. Review context reads, lifecycle effects and process effects in `target/artifacts/*.elf.meta.json`. No Developer or Architect ProtocolBundle acceptance, production authorization, audit or mainnet identity is claimed. A new ELF can change the code hash, Script group identity, dependency path and signing message. A synthetic script hash is fixture-specific. See the [handover checklist](HANDOVER.md).
 

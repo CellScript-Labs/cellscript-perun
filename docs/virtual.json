@@ -1,0 +1,64 @@
+[
+  {
+    "cellscript": {
+      "code_cell_shannons": 71700000000,
+      "elf_bytes": 656,
+      "elf_sha256": "56dacfb7724d435793ff1122df48c2f0f900f10af6cb6eb320ea21888952f773",
+      "exit": 0,
+      "group_cycles": 626,
+      "instructions": 17,
+      "script_hash": "48bd45a96b0fa9c1ad11a6618ba3e839c6d6c38fb5a12c476991315b80716286",
+      "stack_bytes": 16,
+      "syscalls": 1,
+      "touched_bytes": 12288,
+      "tx_bytes": 325,
+      "witness_payload_bytes": 0
+    },
+    "name": "empty args",
+    "upstream": {
+      "code_cell_shannons": 2212500000000,
+      "elf_bytes": 22064,
+      "elf_sha256": "77ab6a639ea6ef9d4cfe9a309942e2afaae8f28c11e511a9fba7028fb9cb16c2",
+      "exit": 0,
+      "group_cycles": 5874,
+      "instructions": 15,
+      "script_hash": "1757d9fb90b6e00cd8d7e203d6f992cc600bf8817bc8a6b9e06d71a0b74715ef",
+      "stack_bytes": 0,
+      "syscalls": 1,
+      "touched_bytes": 569344,
+      "tx_bytes": 325,
+      "witness_payload_bytes": 0
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 71700000000,
+      "elf_bytes": 656,
+      "elf_sha256": "56dacfb7724d435793ff1122df48c2f0f900f10af6cb6eb320ea21888952f773",
+      "exit": 0,
+      "group_cycles": 626,
+      "instructions": 17,
+      "script_hash": "c9e643ef93b89ab121fd5612e24cf72dbdc2da2cda5af455b413d4d53812e0bf",
+      "stack_bytes": 16,
+      "syscalls": 1,
+      "touched_bytes": 12288,
+      "tx_bytes": 369,
+      "witness_payload_bytes": 0
+    },
+    "name": "opaque args and Type",
+    "upstream": {
+      "code_cell_shannons": 2212500000000,
+      "elf_bytes": 22064,
+      "elf_sha256": "77ab6a639ea6ef9d4cfe9a309942e2afaae8f28c11e511a9fba7028fb9cb16c2",
+      "exit": 0,
+      "group_cycles": 5874,
+      "instructions": 15,
+      "script_hash": "f6c352dd1e1f870620a2d411027a54a7406037cc0308d513b0044931953e05c7",
+      "stack_bytes": 0,
+      "syscalls": 1,
+      "touched_bytes": 569344,
+      "tx_bytes": 369,
+      "witness_payload_bytes": 0
+    }
+  }
+]

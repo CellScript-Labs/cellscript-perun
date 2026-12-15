@@ -18,11 +18,12 @@ use ledger::*;
 use secp256k1::PublicKey;
 use signatures::*;
 
-const FILES: [&str; 4] = [
+const FILES: [&str; 5] = [
     "target/perun-channel-lockscript.elf",
     "target/perun-channel-typescript.elf",
     "target/upstream.elf",
     "target/artifacts/funds.elf",
+    "target/artifacts/channel.elf",
 ];
 const SECP: &str = "0x709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce08649";
 

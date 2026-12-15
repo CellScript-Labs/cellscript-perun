@@ -26,6 +26,7 @@ pub struct Arm<'a> {
     pub funds: Value,
     pub channel: Value,
     pub funds_index: usize,
+    pub channel_index: usize,
 }
 
 impl Trial<'_> {
@@ -33,18 +34,19 @@ impl Trial<'_> {
         let start = FILES.len() as u64 + if translated { 3 } else { 0 };
         let token = packed::OutPoint::new(packed_tx(&self.deployment["tx"])?.calc_tx_hash(), start as u32);
         let funds_index = if translated { 3 } else { 2 };
+        let channel_index = if translated { 4 } else { 0 };
         let ledger = abi::Ledger::new(
             [self.participants[0].serialize(), self.participants[1].serialize()],
             [hash(&self.owners[0])?, hash(&self.owners[1])?],
             token.as_slice(),
             &decode_hex(&self.codes[funds_index])?,
-            &decode_hex(&self.codes[0])?,
+            &decode_hex(&self.codes[channel_index])?,
             self.nonce,
         );
-        let mut channel = output(1000 * SHANNONS, &script(&self.codes[0], &[]));
+        let mut channel = output(1000 * SHANNONS, &script(&self.codes[channel_index], &[]));
         channel["type"] = script(&self.codes[1], &ledger.args);
         let funds = script(&self.codes[funds_index], &hash(&channel["type"])?);
-        Ok(Arm { trial: self, ledger, start, funds, channel, funds_index })
+        Ok(Arm { trial: self, ledger, start, funds, channel, funds_index, channel_index })
     }
     pub fn run(&self, net: &CkbDevnet, keys: &[SecretKey; 3], translated: bool) -> Result<Value> {
         let a = self.arm(translated)?;
@@ -66,7 +68,7 @@ impl Trial<'_> {
         reject("short second funding", short, "Inputs[0].Type", 1, OwnFundingNotInOutputs as i64)?;
         let mut outside = a.fund(&opened, 2, 200)?;
         sign(&mut outside, 1, &keys[2])?;
-        reject("nonparticipant", outside, "Inputs[0].Lock", 0, NotParticipant as i64)?;
+        reject("nonparticipant", outside, "Inputs[0].Lock", a.channel_index, NotParticipant as i64)?;
         let mut tx = a.fund(&opened, 1, 200)?;
         sign(&mut tx, 1, &keys[1])?;
         let funded = commit(net, &tx, "second funding")?;
@@ -121,7 +123,7 @@ impl Arm<'_> {
                 output((401 - amount) * SHANNONS, &self.trial.owners[party]),
             ],
             vec![hex0x(&self.ledger.data(true, 0)), "0x".into(), "0x".into()],
-            self.deps(&[0, 1])?,
+            self.deps(&[self.channel_index, 1])?,
             vec![channel_witness(abi::fund()), "0x".into()],
             vec![],
         )
@@ -141,7 +143,7 @@ impl Arm<'_> {
             &[input(funded, 0), input(opened, 2), input(opened, 1), input(funded, 1)],
             vec![output((1700 - bob) * SHANNONS, &self.trial.owners[0]), output(bob * SHANNONS, &self.trial.owners[1])],
             vec!["0x".into(); 2],
-            self.deps(&[0, 1, self.funds_index])?,
+            self.deps(&[self.channel_index, 1, self.funds_index])?,
             vec![channel_witness(self.ledger.close(sigs)), "0x".into(), "0x".into(), "0x".into()],
             vec![],
         )

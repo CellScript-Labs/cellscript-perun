@@ -6,14 +6,23 @@ error FundsError {
     PctsNotFound = 77,
 }
 
-use cellscript::checked_bytes::{script_args_nonempty, script_args_exact};
+use cellscript::checked_bytes::{ByteStatus, FixedBytes32};
+
+const SCRIPT_HEADER: u64 = 53;
+const ARGS_END: u64 = SCRIPT_HEADER + encoded_size::<Hash>();
+
+fn channel_hash(slot: SourceView) -> FixedBytes32 {
+    let size = ckb::cell_lock_size(slot);
+    if size <= SCRIPT_HEADER { return FixedBytes32::Error(ByteStatus::Empty); }
+    if size != ARGS_END { return FixedBytes32::Error(ByteStatus::WrongLength); }
+    return FixedBytes32::Value(ckb::cell_lock_args32(slot));
+}
 
 pub lock unlock() {
-    let first = source::group_input(0);
-    let size = ckb::cell_lock_size(first);
-    require script_args_nonempty(size) else FundsError::NoArgs;
-    require script_args_exact(size, 32) else FundsError::TotalSizeNotMatch;
-    let channel_type = Hash::from_bytes(ckb::cell_lock_args32(first));
+    let field = channel_hash(source::group_input_view(0));
+    require field != FixedBytes32::Error(ByteStatus::Empty) else FundsError::NoArgs;
+    require let FixedBytes32::Value(raw) = field else FundsError::TotalSizeNotMatch;
+    let channel_type = Hash::from_bytes(raw);
     let count = ckb::cell_count(source::input(0));
     for index in 0..count {
         let cell = source::input(index);

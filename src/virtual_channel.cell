@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: MIT
+module perun::virtual_channel;
+
+// Upstream perun-vchannel-lockscript delegates all validation to the
+// virtual channel Type. This Lock alone imposes no spending constraint.
+pub lock unlock() {
+    true
+}

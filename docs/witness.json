@@ -1,6 +1,6 @@
 {
   "upstream": "1effe30f6a1ce24dc0b35c0ff33b492a87eb1958",
-  "compiler": "3a591203b1dd66e632439035bbca6881fe8bfe58",
+  "compiler": "ff66ab053e07440c522b0b68929be8cb2570d69d",
   "files": {
     "signed.json": {
       "/cellscript/closed": {
@@ -39,7 +39,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "5ece09163339a1c55ab0c0e4402d6626d0459d0d0310fdc1ff30f6644b0ceca8"
+        "sha256": "1078d9f21af3a86dbcc3cf7538f12009e4141dde5917d4b9da16581c15bf1d47"
       },
       "/cellscript/funded": {
         "input_count": 2,
@@ -71,7 +71,7 @@
             "output_type": null
           }
         ],
-        "sha256": "c5b1b532fec1bb4cb50fa93655dec3ec920a10a5cf15aaacf96df4605e7f7f5e"
+        "sha256": "ac52a1f004bce27d1487b4a4632641b4fc2259fdb86c8a822ff03078187b139a"
       },
       "/cellscript/opened": {
         "input_count": 1,
@@ -94,12 +94,12 @@
             "output_type": null
           }
         ],
-        "sha256": "0fbd1fe523327bbadbbda806ef90d4bcb5c899e07d61d936fd9b93b5b48a0d05"
+        "sha256": "a31c43242dedcaa2fdbcd5c1df2b950144d6f9c5977c7b41cc56a294be759a5b"
       },
       "/deployment": {
-        "input_count": 135,
+        "input_count": 138,
         "setup": true,
-        "sha256": "55c2c160b68c940e237baffbc7e1cc322cc1e1e52179705a9ec93cc3bcf85053"
+        "sha256": "de542410d79075f49b41a01566cf89b63d2ee460d265b4860ee840d8ca88a1a3"
       },
       "/original/closed": {
         "input_count": 4,
@@ -137,7 +137,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "a9f0c51a937b6bd30ba56e3363c9256d70581e4b710ff6c89c295aed3953ddae"
+        "sha256": "c5f1adecddf4b2db9813ab0c662eb2cc88a5ead4227c24985ece2073263d2c83"
       },
       "/original/funded": {
         "input_count": 2,
@@ -169,7 +169,7 @@
             "output_type": null
           }
         ],
-        "sha256": "2a8bbafdb20c1453d26876cad05f7eb5f40ba844b2a3b81312b8d142b74de176"
+        "sha256": "3d01e26a7ba8e01e414318984c090c15972cfe1df7532a25e3edd9c1085d9af3"
       },
       "/original/opened": {
         "input_count": 1,
@@ -192,7 +192,7 @@
             "output_type": null
           }
         ],
-        "sha256": "dc203272047d1119accb6f15b246f0329083ebb1ef8e14ca4b8d47c8e8a14457"
+        "sha256": "ac6acf96116fd9aa9d3d12fcb979768afb4411ef80303c2ce702d16aa99da555"
       }
     }
   }
