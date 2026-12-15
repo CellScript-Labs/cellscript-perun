@@ -29,6 +29,8 @@ fn insert(ctx: &mut Vm, receipt: &Value) -> Result<()> {
 fn accept(ctx: &Vm, tx: &packed::Transaction, cycles: &Value) -> Result<()> {
     let expected = u64::from_str_radix(cycles.as_str().context("missing cycles")?.trim_start_matches("0x"), 16)?;
     let measured = ctx.verify_tx(&tx.clone().into_view(), CEILING)?;
+    let payload: usize = tx.witnesses().into_iter().map(|w| w.raw_data().len()).sum();
+    println!("cycles={measured} tx={} witnesses={} payload={payload}", tx.as_slice().len(), tx.witnesses().as_slice().len());
     ensure!(measured == expected, "observed {measured}, recorded {expected}");
     Ok(())
 }
@@ -82,26 +84,33 @@ fn verify_leg(ctx: &mut Vm, trial: &Trial<'_>, run: &Value, translated: bool) ->
     use ContractError::*;
     let swapped = [sigs[1].clone(), sigs[0].clone()];
     let cases = [
-        ("nonzero start version", a.open(1)?, Some((0, alice)), "Outputs[0].Type", 1, StartWithNonZeroVersion as i64),
-        ("short second funding", a.fund(opened, 1, 199)?, Some((1, bob)), "Inputs[0].Type", 1, OwnFundingNotInOutputs as i64),
-        ("nonparticipant", a.fund(opened, 2, 200)?, Some((1, outsider)), "Inputs[0].Lock", a.channel_index, NotParticipant as i64),
+        ("nonzero start version", a.open(1)?, Some((0, alice)), "Outputs[0].Type", a.type_index, StartWithNonZeroVersion as i64),
         (
-            "funds without channel",
-            a.alone(opened)?,
-            None,
-            "Inputs[0].Lock",
-            a.funds_index,
-            PCTSNotFound as i64,
+            "short second funding",
+            a.fund(opened, 1, 199)?,
+            Some((1, bob)),
+            "Inputs[0].Type",
+            a.type_index,
+            OwnFundingNotInOutputs as i64,
         ),
+        ("nonparticipant", a.fund(opened, 2, 200)?, Some((1, outsider)), "Inputs[0].Lock", a.channel_index, NotParticipant as i64),
+        ("funds without channel", a.alone(opened)?, None, "Inputs[0].Lock", a.funds_index, PCTSNotFound as i64),
         (
             "reversed state signatures",
             a.close(opened, funded, &swapped, 250)?,
             Some((1, alice)),
             "Inputs[0].Type",
-            1,
+            a.type_index,
             SignatureVerificationError as i64,
         ),
-        ("short settlement", a.close(opened, funded, &sigs, 249)?, Some((1, alice)), "Inputs[0].Type", 1, NotAllPaid as i64),
+        (
+            "short settlement",
+            a.close(opened, funded, &sigs, 249)?,
+            Some((1, alice)),
+            "Inputs[0].Type",
+            a.type_index,
+            NotAllPaid as i64,
+        ),
     ];
     let rows = run["rejected"].as_array().context("control records")?;
     ensure!(rows.len() == cases.len());
@@ -133,7 +142,8 @@ fn replay(mut saved: Value) -> Result<()> {
     ensure!(saved["files"] == json!(FILES) && saved["code_hashes"] == json!(codes));
     for (i, file) in files.iter().enumerate() {
         ensure!(saved["sha256"][i] == sha256_hex(file));
-        let setup = &mut saved["deployment"]["tx"];
+        let (receipt, i) = if i == ENGINE { ("engine", 0) } else { ("deployment", i) };
+        let setup = &mut saved[receipt]["tx"];
         ensure!(setup["outputs"][i] == output((file.len() as u64 + 100) * SHANNONS, &always_success_lock("0x")));
         ensure!(setup["outputs_data"][i].is_null());
         setup["outputs_data"][i] = json!(hex0x(file));
@@ -146,12 +156,14 @@ fn replay(mut saved: Value) -> Result<()> {
         if i == 1 {
             ensure!(ckb_hash_hex(&bytes) == SECP);
         }
-        ctx.create_cell_with_out_point(
-            packed::OutPoint::new(genesis.clone(), i),
-            packed::CellOutput::default(),
-            Bytes::from(bytes),
-        );
+        ctx.create_cell_with_out_point(packed::OutPoint::new(genesis.clone(), i), packed::CellOutput::default(), Bytes::from(bytes));
     }
+    insert(&mut ctx, &saved["engine"])?;
+    ensure!(saved["engine"]["tx"]["outputs"].as_array().context("verifier outputs")?.len() == 2);
+    ensure!(
+        saved["deployment"]["tx"]["inputs"]
+            == json!([{"previous_output":out_point(committed_transaction_hash(&saved["engine"])?,1),"since":"0x0"}])
+    );
     insert(&mut ctx, &saved["deployment"])?;
     let mut participants = Vec::new();
     for key in saved["participants"].as_array().context("participants")? {
@@ -163,14 +175,15 @@ fn replay(mut saved: Value) -> Result<()> {
     ensure!(a != b && b != c && a != c);
     let owners = participants.map(|k| owner(&k));
     let setup = &saved["deployment"]["tx"];
-    ensure!(setup["outputs"].as_array().context("setup outputs")?.len() == FILES.len() + 7);
-    ensure!(setup["outputs_data"].as_array().context("setup data")?.len() == FILES.len() + 7);
+    ensure!(setup["outputs"].as_array().context("setup outputs")?.len() == ENGINE + 7);
+    ensure!(setup["outputs_data"].as_array().context("setup data")?.len() == ENGINE + 7);
     for (i, (owner, amount)) in owners.iter().zip(START).cycle().take(6).enumerate() {
-        ensure!(setup["outputs"][FILES.len() + i] == output(amount * SHANNONS, owner));
-        ensure!(setup["outputs_data"][FILES.len() + i] == "0x");
+        ensure!(setup["outputs"][ENGINE + i] == output(amount * SHANNONS, owner));
+        ensure!(setup["outputs_data"][ENGINE + i] == "0x");
     }
     let nonce = decode_hex(saved["nonce"].as_str().context("nonce")?)?.try_into().map_err(|_| anyhow::anyhow!("nonce width"))?;
-    let trial = Trial { deployment: &saved["deployment"], base: BASE, codes: &codes, participants, owners, nonce };
+    let trial =
+        Trial { engine: &saved["engine"], deployment: &saved["deployment"], base: BASE, codes: &codes, participants, owners, nonce };
     // Matching parameters and final allocations imply a common state message.
     for key in ["id", "state_digest", "signatures"] {
         ensure!(saved["original"][key] == saved["cellscript"][key]);
@@ -195,6 +208,12 @@ fn replay_fresh_chain() -> Result<()> {
 #[test]
 fn evidence_changes_are_rejected() -> Result<()> {
     let saved: Value = serde_json::from_str(include_str!("../../docs/signed.json"))?;
+    let mut changed = saved.clone();
+    changed["sha256"][ENGINE] = saved["sha256"][0].clone();
+    ensure!(replay(changed).is_err());
+    let mut changed = saved.clone();
+    changed["deployment"]["tx"]["inputs"][0]["previous_output"]["index"] = json!("0x0");
+    ensure!(replay(changed).is_err());
     let mut changed = saved.clone();
     changed["code_hashes"][2] = saved["code_hashes"][3].clone();
     ensure!(replay(changed).is_err());

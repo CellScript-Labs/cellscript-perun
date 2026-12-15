@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: MIT
+module perun::virtual_type;
+
+error VirtualError {
+    InvalidShape = 88,
+    ParentCount = 55,
+    MissingParents = 90,
+    UpdatedWithoutProof = 93,
+    AlreadyClosing = 94,
+    StillOpen = 95,
+    VersionRegression = 98,
+    FirstClose = 99,
+    ParentOpen = 102,
+    NoPayout = 110,
+    Rent = 111,
+}
+
+use perun::shared::{Action, parameters, transition, action_kind, same_channel, flag,
+    field, segment, version, exact, verifier};
+
+// The parent list is a Molecule vector of two ParentData tables. Each
+// table carries a 32-byte Type hash followed by a two-byte index map.
+const PARENT: u64 = 12 + encoded_size::<Hash>() + 2;
+
+fn parent_input(prev: SourceView) -> u64 {
+    let parents = field(prev, 0, 1);
+    let end = field(prev, 0, 2);
+    require end == parents + 12 + 2 * PARENT else VirtualError::ParentCount;
+    let n = ckb::cell_count(source::input(0));
+    for j in 0..2 {
+        let pos = parents + 12 + j * PARENT;
+        exact(ckb::cell_data_u32_le(prev, pos) == PARENT && ckb::cell_data_u32_le(prev, pos + 4) == 12);
+        let key = Hash::from_bytes(ckb::cell_data_bytes32(prev, pos + 12));
+        for i in 0..n {
+            let cell = source::input(i);
+            if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == key { return i; }
+        }
+    }
+    require false else VirtualError::MissingParents;
+    return n;
+}
+
+fn update(prev: SourceView, next: SourceView) {
+    same_channel(prev, next);
+    require !flag(next, 2) else VirtualError::AlreadyClosing;
+    let before = version(prev);
+    let after = version(next);
+    require before <= after else VirtualError::VersionRegression;
+    if before == after {
+        // An unchanged version may only relay the original status.
+        require ckb::cell_data_hash_field(prev) == ckb::cell_data_hash_field(next)
+            else VirtualError::UpdatedWithoutProof;
+    }
+}
+
+fn close_first(prev: SourceView, next: SourceView) {
+    require flag(next, 2) else VirtualError::StillOpen;
+    require segment(prev, 1) == segment(next, 1) && segment(prev, 0) == segment(next, 0)
+        else VirtualError::FirstClose;
+}
+
+fn close_last(prev: SourceView) {
+    require flag(prev, 2) else VirtualError::StillOpen;
+    let owner = field(prev, 0, 3);
+    exact(owner + 52 <= ckb::cell_data_size(prev) && ckb::cell_data_u32_le(prev, owner + 4) == 20);
+    let payee = Hash::from_bytes(ckb::cell_data_bytes32(prev, owner + 20));
+    let n = ckb::cell_count(source::output(0));
+    let mut found = false;
+    let mut total: u128 = 0;
+    for i in 0..n {
+        let out = source::output(i);
+        if ckb::cell_lock_hash(out) == payee {
+            found = true;
+            total += ckb::cell_capacity(out) as u128;
+        }
+    }
+    require found else VirtualError::NoPayout;
+    require total >= ckb::cell_capacity(prev) as u128 else VirtualError::Rent;
+}
+
+pub action verify() -> u64 {
+    let inputs = ckb::cell_count(source::group_input(0));
+    let outputs = ckb::cell_count(source::group_output(0));
+    if inputs == 0 {
+        let tail = parameters(source::group_output_view(0), false);
+        require outputs == 1 else VirtualError::InvalidShape;
+    } else {
+        let prev = source::group_input_view(0);
+        let tail = parameters(prev, false);
+        if inputs == 2 {
+            require outputs == 1 else VirtualError::InvalidShape;
+            // Merge selection needs the block number of both GroupInputs.
+        } else {
+            require inputs == 1 && outputs <= 1 else VirtualError::InvalidShape;
+            let mode = action_kind(transition(parent_input(prev)));
+            if outputs == 0 {
+                require mode == Action::ForceClose else VirtualError::ParentOpen;
+                close_last(prev);
+            } else {
+                let next = source::group_output_view(0);
+                if mode == Action::Dispute { update(prev, next); }
+                else {
+                    require mode == Action::ForceClose else VirtualError::InvalidShape;
+                    close_first(prev, next);
+                }
+            }
+        }
+    }
+    let digest = Hash::from_bytes(b"\x56\xf5\xea\xca\x31\xe4\x56\x24\x09\x6a\x28\xaf\xec\x1a\xf4\x60\xe0\xd1\xc4\xa1\x4d\xcb\xb4\xe1\x23\x81\xc0\xc2\x7c\x50\xc0\x86");
+    let index = verifier(digest);
+    require index < ckb::cell_count(source::cell_dep(0));
+    ckb::trusted_exec_cell_dep_no_args(index, Hash::from_bytes(b"\x56\xf5\xea\xca\x31\xe4\x56\x24\x09\x6a\x28\xaf\xec\x1a\xf4\x60\xe0\xd1\xc4\xa1\x4d\xcb\xb4\xe1\x23\x81\xc0\xc2\x7c\x50\xc0\x86"));
+    require false;
+    return 1;
+}

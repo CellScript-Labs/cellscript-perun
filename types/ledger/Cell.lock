@@ -1,0 +1,28 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "perun-channel-typescript"
+version = "0.1.0"
+source_hash = "b5203776a80b981d1fa670444fe1a6ad4029be2d7bc6fecef222cc4ba24c61f0"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:98b6e85726a9e7bc571db126f75714242bb5cf58f9fd9bcd0a2d945048e8e0b0"
+
+[root.dependencies]
+perun = "perun@0.1.0|path:..|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"
+
+[dependencies."perun@0.1.0|path:..|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"]
+name = "perun"
+version = "0.1.0"
+source_hash = "1e91b0bb9fed9d87958aa166002eaabce7a5f6265d0f99c0ba470bb95adb00cc"
+manifest_digest = "sha256:2cfc3ee6423077a11de3cd3f96ff33092d9aa6f66f14f597d9d4f2a10c669262"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[dependencies."perun@0.1.0|path:..|compiler=3d302e33332e302d616c7068612e32|env=default|features=default".source.Path]
+path = ".."

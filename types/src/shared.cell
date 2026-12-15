@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: MIT
+module perun::shared;
+
+error WireError {
+    Truncated = 13,
+    Header = 14,
+    Variant = 15,
+    Offsets = 16,
+    NoArgs = 19,
+    NoWitness = 20,
+    ChannelId = 21,
+    App = 32,
+    Kind = 87,
+}
+
+pub enum Action { Fund, Abort, Dispute, VirtualDispute, Close, ForceClose, }
+
+pub struct WitnessHeader has fixed, serializable {
+    size: u32, lock_offset: u32, input_offset: u32, output_offset: u32,
+}
+
+pub struct Transition has fixed, serializable {
+    slot: u64, body: u64, end: u64, tag: u64,
+}
+
+const SCRIPT: u64 = 53;
+const FLAG: u64 = encoded_size::<u32>() + 1;
+const PARTY: u64 = 20 + 32 + 8 + 32 + 33;
+const APP: u64 = 32 + 2 * PARTY + 32 + 8;
+
+pub fn word(cell: SourceView, at: u64) -> u64 {
+    return ckb::cell_type_u8(cell, SCRIPT + at) +
+        ckb::cell_type_u8(cell, SCRIPT + at + 1) * 256 +
+        ckb::cell_type_u8(cell, SCRIPT + at + 2) * 65536 +
+        ckb::cell_type_u8(cell, SCRIPT + at + 3) * 16777216;
+}
+
+pub fn same(cell: SourceView, at: u64, hash: Hash) -> bool {
+    let raw = hash.0;
+    for i in 0..32 {
+        if ckb::cell_type_u8(cell, SCRIPT + at + i) != raw[i] as u64 { return false; }
+    }
+    return true;
+}
+
+// Both constant tables begin with ChannelParameters. Reject a present App
+// before inspecting the ledger/virtual discriminants. True is union tag 0.
+pub fn parameters(cell: SourceView, ledger: bool) -> u64 {
+    let size = ckb::cell_type_size(cell);
+    require size > SCRIPT else WireError::NoArgs;
+    let mut header: u64 = 16;
+    if ledger { header = 32; }
+    require size >= SCRIPT + header + APP + 2 * FLAG && word(cell, 0) == size - SCRIPT else WireError::Truncated;
+    require word(cell, 4) == header && word(cell, header + 20) == APP else WireError::Header;
+    let tail = word(cell, 8);
+    require tail == header + word(cell, header) && tail >= header + APP + 2 * FLAG &&
+        tail <= size - SCRIPT else WireError::Offsets;
+    require word(cell, header + 24) == APP else WireError::App;
+    let a = word(cell, tail - 2 * FLAG);
+    let b = word(cell, tail - FLAG);
+    require a <= 1 && b <= 1 else WireError::Variant;
+    require (a == 0) == ledger && (b == 1) == ledger else WireError::Kind;
+    return tail;
+}
+
+// Use the transaction index of the first matching Type for WitnessArgs.
+// The witness group is not necessarily the first input of the transaction.
+pub fn first_input() -> u64 {
+    let n = ckb::cell_count(source::input(0));
+    let id = ckb::current_script_hash();
+    for i in 0..n {
+        let cell = source::input(i);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == id { return i; }
+    }
+    require false else WireError::NoWitness;
+    return n;
+}
+
+pub fn transition(index: u64) -> Transition {
+    require index < witness::count() else WireError::NoWitness;
+    let w = source::input(index);
+    let size = witness::size(w);
+    require size >= encoded_size::<WitnessHeader>() else WireError::Header;
+    let start = witness::view_at::<WitnessHeader>(w, 0).input_offset as u64;
+    let end = witness::view_at::<WitnessHeader>(w, 0).output_offset as u64;
+    require witness::view_at::<WitnessHeader>(w, 0).size as u64 == size &&
+        witness::view_at::<WitnessHeader>(w, 0).lock_offset as u64 == encoded_size::<WitnessHeader>() &&
+        start >= encoded_size::<WitnessHeader>() && start <= end && end <= size else WireError::Offsets;
+    require start != end else WireError::NoWitness;
+    require end >= start + 8 && witness::u32_le(w, start) == end - start - 4 else WireError::Truncated;
+    let tag = witness::u32_le(w, start + 4);
+    require tag <= 5 else WireError::Variant;
+    return new Transition { slot: index, body: start + 8, end: end, tag: tag, };
+}
+
+pub fn action_kind(value: Transition) -> Action {
+    if value.tag == 0 { return Action::Fund; }
+    if value.tag == 1 { return Action::Abort; }
+    if value.tag == 2 { return Action::Dispute; }
+    if value.tag == 3 { return Action::VirtualDispute; }
+    if value.tag == 4 { return Action::Close; }
+    return Action::ForceClose;
+}
+
+pub fn field(cell: SourceView, base: u64, i: u64) -> u64 {
+    let size = ckb::cell_data_size(cell);
+    let slot = base + 4 + 4 * i;
+    require slot + 4 <= size else WireError::Header;
+    let offset = base + ckb::cell_data_u32_le(cell, slot);
+    require offset >= slot + 4 && offset <= size else WireError::Offsets;
+    return offset;
+}
+
+pub fn flag(cell: SourceView, i: u64) -> bool {
+    let pos = field(cell, 0, i);
+    require pos + FLAG <= ckb::cell_data_size(cell) else WireError::Truncated;
+    let tag = ckb::cell_data_u32_le(cell, pos);
+    require tag <= 1 else WireError::Variant;
+    return tag == 0;
+}
+
+pub fn state_id(cell: SourceView) -> Hash {
+    let pos = field(cell, field(cell, 0, 0), 0);
+    require pos + 32 <= ckb::cell_data_size(cell) else WireError::Truncated;
+    return Hash::from_bytes(ckb::cell_data_bytes32(cell, pos));
+}
+
+pub fn same_channel(prev: SourceView, next: SourceView) {
+    require state_id(prev) == state_id(next) else WireError::ChannelId;
+}
+
+pub fn version(cell: SourceView) -> u64 {
+    let pos = field(cell, field(cell, 0, 0), 2);
+    require pos + 8 <= ckb::cell_data_size(cell) else WireError::Truncated;
+    return ckb::cell_data_u64_le(cell, pos);
+}
+
+pub fn segment(cell: SourceView, i: u64) -> Hash {
+    let start = field(cell, 0, i);
+    let end = field(cell, 0, i + 1);
+    require end > start else WireError::Offsets;
+    return ckb::cell_data_blake2b_span(cell, start, end - start);
+}
+
+pub fn verifier(digest: Hash) -> u64 {
+    let n = ckb::cell_count(source::cell_dep(0));
+    for i in 0..n {
+        if ckb::cell_data_hash_field(source::cell_dep(i)) == digest { return i; }
+    }
+    return n;
+}
+
+pub fn nonempty(ok: bool) { require ok else WireError::NoArgs; }
+pub fn exact(ok: bool) { require ok else WireError::Truncated; }
+pub fn equal_id(ok: bool) { require ok else WireError::ChannelId; }

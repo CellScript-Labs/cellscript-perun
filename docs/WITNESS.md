@@ -6,7 +6,7 @@
 
 Alice signs opening in slot 0. On second funding and close the channel witness uses `input_type` at absolute position 0. Its payloads in this trial are 5 and 278 bytes. A separate standard Lock group signs at position 1. On close the two funds inputs form one group at 2 and 3 with empty raw witnesses.
 
-The original channel contracts verify the channel redeemer and signed state. The [paired close](SIGNED_NODE.md#transaction-and-state-signatures) retains the participant order, state digest and ordered DER signatures. Reversing them fails the channel Type. The transaction signer has a different job. The translated funds Lock must not infer channel authorization from that transaction signature alone. Disputes and timeouts remain outside this inventory.
+Each deployment verifies the channel redeemer and signed state. The translated Type selects the action and binds a separate verifier for the signatures. The [paired close](SIGNED_NODE.md#transaction-and-state-signatures) retains the participant order, state digest and ordered DER signatures. Reversing them fails the channel Type. The transaction signer has a different job. The translated funds Lock must not infer channel authorization from that transaction signature alone. Disputes and timeouts remain outside this inventory.
 
 ## Translation rules
 

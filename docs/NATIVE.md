@@ -10,7 +10,7 @@ Start with one business request and resolved input state. Map each deployment, b
 
 ## Interoperation boundary
 
-The funds Lock already uses a typed channel hash argument. No action witness is needed for that lookup. Preserve the original channel Type, channel Lock, participant signatures and client encoding in existing channels. The signed lifecycle exercises opening, second funding and cooperative close. Wider dispute semantics require separate evidence.
+The funds Lock already uses a typed channel hash argument. No action witness is needed for that lookup. Preserve the original channel Type, channel Lock, participant signatures and client encoding in existing channels. The signed lifecycle exercises opening, second funding and cooperative close. The [channel benches](CHANNELS.md) exercise disputes separately with both translated Types and their pinned verifiers.
 
 Use typed CellScript entries and generated builders for new deployments. Select the native CSARG or CSPOL profile when the entry needs it. Keep ordinary Lock arguments and state-derived checks free of artificial witness fields. A deployed participant may supply its own bytes. Preserve slot order, empty slots and extras. Declare the codec and authorized edits explicitly.
 

@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: MIT
+module perun::ledger;
+
+error ChannelError {
+    Multiple = 79,
+    InvalidToken = 57,
+    StateChanged = 35,
+    MovedLock = 29,
+    FundsSpent = 31,
+    Funded = 48,
+    Unfunded = 25,
+    NotFinal = 24,
+    FundWithoutOutput = 50,
+    DisputeWithoutOutput = 51,
+    VirtualWithoutOutput = 108,
+    CloseWithOutput = 52,
+    ForceWithOutput = 53,
+    AbortWithOutput = 54,
+}
+
+use perun::shared::{nonempty, exact, equal_id, Action, Transition, action_kind, parameters, first_input,
+    transition, same_channel, flag, state_id, segment, same, word, verifier};
+
+fn token(cell: SourceView, offset: u64) -> bool {
+    let n = ckb::cell_count(source::input(0));
+    let index = word(cell, offset + 32);
+    for i in 0..n {
+        let input_cell = source::input(i);
+        if index == ckb::input_out_point_index(input_cell) as u64 &&
+            same(cell, offset, ckb::input_out_point_tx_hash(input_cell)) { return true; }
+    }
+    return false;
+}
+
+fn progress(prev: SourceView, next: SourceView, tail: u64, mode: Action) {
+    same_channel(prev, next);
+    let n = ckb::cell_count(source::input(0));
+    for i in 0..n {
+        require !same(prev, tail, ckb::cell_lock_code_hash(source::input(i))) else ChannelError::FundsSpent;
+    }
+    require ckb::cell_lock_hash(prev) == ckb::cell_lock_hash(next) else ChannelError::MovedLock;
+    if mode == Action::Fund {
+        require segment(prev, 0) == segment(next, 0) else ChannelError::StateChanged;
+        require !flag(prev, 1) else ChannelError::Funded;
+    }
+    require mode != Action::Close else ChannelError::CloseWithOutput;
+    require mode != Action::ForceClose else ChannelError::ForceWithOutput;
+    require mode != Action::Abort else ChannelError::AbortWithOutput;
+}
+
+fn close_state(prev: SourceView, value: Transition) {
+    let w = source::input(value.slot);
+    let base = value.body;
+    exact(base + 16 <= value.end && witness::u32_le(w, base) == value.end - base &&
+        witness::u32_le(w, base + 4) == 16);
+    let state = base + 16;
+    let end = base + witness::u32_le(w, base + 8);
+    exact(end <= value.end && state + 52 <= end && witness::u32_le(w, state) == end - state &&
+        witness::u32_le(w, state + 4) == 20);
+    let id = state_id(prev);
+    let digest = id.0;
+    for i in 0..32 {
+        equal_id(witness::byte(w, state + 20 + i) == digest[i] as u64);
+    }
+    require flag(prev, 1) else ChannelError::Unfunded;
+    let final_at = state + witness::u32_le(w, state + 16);
+    exact(final_at + 5 == end);
+    require witness::u32_le(w, final_at) == 0 else ChannelError::NotFinal;
+}
+
+fn closing(prev: SourceView, value: Transition, mode: Action) {
+    require mode != Action::Fund else ChannelError::FundWithoutOutput;
+    require mode != Action::Dispute else ChannelError::DisputeWithoutOutput;
+    require mode != Action::VirtualDispute else ChannelError::VirtualWithoutOutput;
+    if mode == Action::Abort { require !flag(prev, 1) else ChannelError::Funded; }
+    if mode == Action::Close { close_state(prev, value); }
+}
+
+pub action verify() -> u64 {
+    let inputs = ckb::cell_count(source::group_input(0));
+    let outputs = ckb::cell_count(source::group_output(0));
+    if inputs == 0 {
+        let next = source::group_output_view(0);
+        nonempty(ckb::cell_type_size(next) > 53);
+        require outputs == 1 else ChannelError::Multiple;
+        let tail = parameters(next, true);
+        exact(tail + 110 == ckb::cell_type_size(next) - 53);
+        require token(next, tail + 74) else ChannelError::InvalidToken;
+    } else {
+        let prev = source::group_input_view(0);
+        nonempty(ckb::cell_type_size(prev) > 53);
+        require inputs == 1 && outputs <= 1 else ChannelError::Multiple;
+        let tail = parameters(prev, true);
+        let value = transition(first_input());
+        let mode = action_kind(value);
+        if outputs == 1 { progress(prev, source::group_output_view(0), tail, mode); }
+        else { closing(prev, value, mode); }
+    }
+    let digest = Hash::from_bytes(b"\x2f\x4d\xa5\xd8\xc8\x02\xe7\x8a\x4a\xa2\xab\xf8\xab\x97\x84\x51\xd3\x5f\xc3\x15\xc2\xb0\x22\xdc\xf1\x6e\x09\x96\x62\x47\x49\x37");
+    let index = verifier(digest);
+    require index < ckb::cell_count(source::cell_dep(0));
+    ckb::trusted_exec_cell_dep_no_args(index, Hash::from_bytes(b"\x2f\x4d\xa5\xd8\xc8\x02\xe7\x8a\x4a\xa2\xab\xf8\xab\x97\x84\x51\xd3\x5f\xc3\x15\xc2\xb0\x22\xdc\xf1\x6e\x09\x96\x62\x47\x49\x37"));
+    require false;
+    return 1;
+}

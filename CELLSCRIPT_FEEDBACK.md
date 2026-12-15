@@ -1,5 +1,9 @@
 # CellScript feedback · Perun
 
+## Channel Types on 0.40
+
+The [channel comparison](docs/CHANNELS.md) uses v17 SourceView helpers, a fixed witness header and a shared action enum. Dynamic Molecule allocation tables, signatures and deadline rules still need verifier code. The 211 additional Cell dependencies cost 7,807 bytes across 164 transactions. Keep verifier deployment and transaction costs visible alongside the parent ELF.
+
 ## Typed Lock arguments · #149 and #150
 
 The [direct result](research/direct-result-v17/) matches the manual and

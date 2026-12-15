@@ -14,4 +14,4 @@ This is a design constraint for future ProtocolBundle and Recipe replay. No sign
 
 ## Signed reference lifecycle
 
-Reproduce [the paired channel trial](SIGNED_NODE.md) before changing channel encodings, toolchains or the funds Script identity. Compare the two final state digests, six independent transaction signatures and all twelve rejected alternatives. Retain both channel programs as pinned reference binaries until separate implementations have their own evidence. The direct transaction builder does not establish bundle acceptance.
+Reproduce [the paired channel trial](SIGNED_NODE.md) before changing channel encodings, toolchains or the funds Script identity. Compare the two final state digests, six independent transaction signatures and all twelve rejected alternatives. Run the [two channel benches](CHANNELS.md) and compare the six program identities and two verifier hashes. Rebuild the verifiers from the exact archived source whenever the upstream pin changes. The direct transaction builder does not establish bundle acceptance.

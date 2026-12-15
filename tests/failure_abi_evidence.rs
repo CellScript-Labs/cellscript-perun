@@ -64,7 +64,19 @@ fn bind_upstream_programs_ordered_inputs_and_exits() {
 
                 row
             };
-            assert_eq!(stable(h.clone()), stable(a.clone()));
+            // The pinned ABI study predates these three counters. The live
+            // replay binds them. Compare every original field to the archive.
+            let mut current = stable(h.clone());
+            for field in ["instructions", "syscalls", "witness_payload_bytes"] {
+                assert!(a["upstream"].get(field).is_none());
+                let observed = current["upstream"].as_object_mut().unwrap().remove(field).unwrap();
+                if field == "witness_payload_bytes" {
+                    assert_eq!(observed, 0);
+                } else {
+                    assert!(observed.as_u64().unwrap() > 0);
+                }
+            }
+            assert_eq!(current, stable(a.clone()));
             assert_eq!(stable(a.clone()), stable(b.clone()));
             changed += usize::from(previous != upstream);
             rejects += usize::from(upstream != 0);

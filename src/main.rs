@@ -5,11 +5,12 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["funds", "channel", "virtual_channel", "sample_udt"] {
-        let src = format!("src/{name}.cell");
+    for name in ["funds", "channel", "virtual_channel", "sample_udt", "ledger", "virtual"] {
+        let channel_type = matches!(name, "ledger" | "virtual");
+        let src = if channel_type { format!("types/{name}/src/main.cell") } else { format!("src/{name}.cell") };
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
         let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
-        let program = if name == "sample_udt" {
+        let program = if channel_type || name == "sample_udt" {
             cellscript::compile_file_with_entry_action(src.as_str(), opts, "verify")
         } else {
             cellscript::compile_file_with_entry_lock(src.as_str(), opts, "unlock")

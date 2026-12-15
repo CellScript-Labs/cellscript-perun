@@ -26,8 +26,20 @@ sha256sum "$root/target/upstream.elf"
 
 # The upstream channel Type needs the earlier RISC-V toolchain.
 export RUSTUP_TOOLCHAIN=1.92.0
-for name in perun-channel-lockscript perun-channel-typescript perun-vchannel-lockscript sample-udt; do
+for name in perun-channel-lockscript perun-channel-typescript perun-vchannel-lockscript perun-vchannel-typescript sample-udt; do
   make -C "contracts/$name" TOP="$PWD" CUSTOM_RUSTFLAGS="-C debug-assertions --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo" MODE=release BUILD_DIR=build CARGO_ARGS=--locked build
   cp "build/$name" "$root/target/$name.elf"
   sha256sum "$root/target/$name.elf"
+done
+
+# Extract the trusted predicates only in a disposable source archive.
+stage=$(mktemp -d "$root/target/engines.XXXXXXXX")
+git archive "$rev" | tar -xf - -C "$stage"
+cd "$stage"
+node "$root/scripts/engines.mjs"
+mkdir -p "$root/target/artifacts"
+for entry in ledger:perun-channel-typescript virtual:perun-vchannel-typescript; do
+  name=${entry#*:}
+  make -C "contracts/$name" TOP="$PWD" CUSTOM_RUSTFLAGS="-C debug-assertions --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo" MODE=release BUILD_DIR=build CARGO_ARGS=--locked build
+  cp "build/$name" "$root/target/artifacts/${entry%:*}-engine.elf"
 done

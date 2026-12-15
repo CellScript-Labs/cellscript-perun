@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "perun"
+version = "0.1.0"
+source_hash = "1e91b0bb9fed9d87958aa166002eaabce7a5f6265d0f99c0ba470bb95adb00cc"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:2cfc3ee6423077a11de3cd3f96ff33092d9aa6f66f14f597d9d4f2a10c669262"
+
+[dependencies]

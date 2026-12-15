@@ -128,3 +128,17 @@ fn funds_lock_replay() {
 mod channel;
 #[path = "support/token.rs"]
 mod token;
+
+#[test]
+fn channel_verifiers_match_the_deployments() {
+    let report: Value = serde_json::from_str(include_str!("../docs/channels.json")).unwrap();
+    for entry in ["ledger", "virtual"] {
+        let bytes = std::fs::read(format!("target/artifacts/{entry}-engine.elf")).unwrap();
+        let engine = &report["artifacts"][entry]["engine"];
+        let hash = hex::encode(packed::CellOutput::calc_data_hash(&bytes).as_slice());
+        assert_eq!(engine["data_hash"], hash);
+        assert_eq!(engine["sha256"], hex::encode(Sha256::digest(&bytes)));
+        let manifest = std::fs::read_to_string(format!("types/{entry}/Cell.toml")).unwrap();
+        assert!(manifest.lines().any(|line| line == format!("code_hash = \"{hash}\"")));
+    }
+}

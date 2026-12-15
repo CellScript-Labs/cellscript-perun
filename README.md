@@ -1,6 +1,6 @@
 # Perun in CellScript
 
-The default 0.40 build uses Authoring v17. It produces four independently checked programs and compares 44 CKB-VM cases with the pinned Rust implementations.
+The default 0.40 build uses Authoring v17. It produces six independently checked programs and compares 44 isolated cases and 164 whole transactions in CKB-VM with the pinned Rust implementations.
 
 | Program | Paired cases | Scope |
 | --- | ---: | --- |
@@ -8,8 +8,10 @@ The default 0.40 build uses Authoring v17. It produces four independently checke
 | [Channel Lock](src/channel.cell) | [22](docs/channel.json) | Molecule validation and participant authorization on every grouped input |
 | [Virtual channel Lock](src/virtual_channel.cell) | [2](docs/virtual.json) | Unconditional approval as in upstream. This alone provides no authorization |
 | [Sample UDT](src/sample_udt.cell) | [11](docs/token.json) | Owner issuance, conservation, amount encoding and overflow |
+| [Channel Type](types/ledger/src/main.cell) | [shared replay](docs/channels.json) | Channel lifecycle, state flags and thread token |
+| [Virtual channel Type](types/virtual/src/main.cell) | [shared replay](docs/channels.json) | Parent linkage, progression, closing phases and rent |
 
-The [signed local chain](docs/SIGNED_NODE.md) executes both translated ledger Locks together. The channel Type remains Rust. The virtual channel Type and dispute paths remain outside this evidence. Experimental software only.
+The two Type entries share [34 upstream scenarios](docs/CHANNELS.md) with the Locks and UDT. Each Type retains a pinned Rust verifier for part of its checks. The [signed local chain](docs/SIGNED_NODE.md) executes both translated ledger Locks and the translated Channel Type together. Experimental software only.
 
 ## Earlier experiments
 
@@ -59,19 +61,20 @@ The funds Lock accepts a 32-byte channel Type Script hash in its arguments. It s
 
 [CellScript source](src/funds.cell) · [Original entry](https://github.com/perun-network/perun-ckb-contract/blob/1effe30f6a1ce24dc0b35c0ff33b492a87eb1958/contracts/perun-funds-lockscript/src/lib.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
 
-The nine isolated Funds Lock cases use a dummy Type. The signed ledger uses the upstream channel Type.
+The nine isolated Funds Lock cases use a dummy Type. The signed ledger builds each arm with its own channel Type.
 
 ## Reproduce
 
-On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools, Clang 16+ and LLVM tools. The first run needs network access.
+On Linux x86-64, install Git, Bash, Node.js 22, Rust via rustup, a C toolchain and standard build tools, Clang 16+ and LLVM tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
 rustup toolchain install 1.92.0 --profile minimal --target riscv64imac-unknown-none-elf
 rustup target add --toolchain 1.97.1 riscv64imac-unknown-none-elf
 ./scripts/check.sh
+./scripts/channels.sh
 ```
 
-The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.
+The first script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.
 
 The default check also replays six signed transactions and twelve negative controls offline. Use [the local node procedure](docs/SIGNED_NODE.md) to repeat the full ledger trial on a fresh chain.

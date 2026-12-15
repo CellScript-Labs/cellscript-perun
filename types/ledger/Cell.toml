@@ -1,0 +1,26 @@
+[package]
+name = "perun-channel-typescript"
+version = "0.1.0"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+entry = "src/main.cell"
+
+[dependencies]
+perun = { path = ".." }
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "perun-channel-typescript-engine"
+scope = "action:verify"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "2f4da5d8c802e78a4aa2abf8ab978451d35fc315c2b022dcf16e099662474937"
+hash_type = "data"
+source_identity = "perun-network/perun-ckb-contract 1effe30f6a1ce24dc0b35c0ff33b492a87eb1958 scripts/engines.mjs"
+applicability = "Selected Perun ledger Type group in the pinned test deployment"
+trust_basis = "Rebuild the pinned verifier source selection and check the data hash"
+guarantees = ["Decode channel states, verify cross-chain identifiers, funding, signatures, asset conservation, header deadlines and final payments"]

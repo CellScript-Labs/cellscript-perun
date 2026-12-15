@@ -27,7 +27,7 @@ The stack measurement is maximum displacement after argv setup. Touched memory c
 
 ## Acceptance boundary
 
-The [signed ledger](SIGNED_NODE.md) uses the upstream channel Type in both arms. The [channel](channel.json), [virtual Lock](virtual.json) and [sample UDT](token.json) fixtures compare the same execution metrics and exact exits. Witness payload bytes exclude Molecule vector framing. Serialized transaction size includes that framing.
+The [signed ledger](SIGNED_NODE.md) pairs the upstream channel Type with the translated ledger Type and its verifier. The [whole-transaction comparison](CHANNELS.md) covers both channel Types. The [channel](channel.json), [virtual Lock](virtual.json) and [sample UDT](token.json) fixtures compare the same execution metrics and exact exits. Witness payload bytes exclude Molecule vector framing. Serialized transaction size includes that framing.
 
 The independent checker admits structural artifact evidence. Strict ProofPlan issue counts are metadata checks. Review context reads, lifecycle effects and process effects in `target/artifacts/*.elf.meta.json`. No Developer or Architect ProtocolBundle acceptance, production authorization, audit or mainnet identity is claimed. A new ELF can change the code hash, Script group identity, dependency path and signing message. A synthetic script hash is fixture-specific. See the [handover checklist](HANDOVER.md).
 

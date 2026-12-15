@@ -39,7 +39,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "1078d9f21af3a86dbcc3cf7538f12009e4141dde5917d4b9da16581c15bf1d47"
+        "sha256": "01fc50beccb1fdbdea0a4caeea7423f80d5f5354f04e00ddbe9e2b30c6f1022d"
       },
       "/cellscript/funded": {
         "input_count": 2,
@@ -71,7 +71,7 @@
             "output_type": null
           }
         ],
-        "sha256": "ac52a1f004bce27d1487b4a4632641b4fc2259fdb86c8a822ff03078187b139a"
+        "sha256": "990f41194fcbed34cb0fa75d49d012824d340e20c8af218fc6b2d34169b65000"
       },
       "/cellscript/opened": {
         "input_count": 1,
@@ -94,12 +94,12 @@
             "output_type": null
           }
         ],
-        "sha256": "a31c43242dedcaa2fdbcd5c1df2b950144d6f9c5977c7b41cc56a294be759a5b"
+        "sha256": "e4e979c9ddf6600c1b5f3799a4bd7563d094367aa980de1701e23c3c7a1faa17"
       },
       "/deployment": {
-        "input_count": 138,
+        "input_count": 1,
         "setup": true,
-        "sha256": "de542410d79075f49b41a01566cf89b63d2ee460d265b4860ee840d8ca88a1a3"
+        "sha256": "4cbbd8ca5215b8d161aec181a74b694f4e24b001d5b081dc0030ed797a8973e0"
       },
       "/original/closed": {
         "input_count": 4,
@@ -137,7 +137,7 @@
             "kind": "empty"
           }
         ],
-        "sha256": "c5f1adecddf4b2db9813ab0c662eb2cc88a5ead4227c24985ece2073263d2c83"
+        "sha256": "005473c6c3609a8ccf15153eee051f7754c3ce124a633083e50e388fe11b4cbb"
       },
       "/original/funded": {
         "input_count": 2,
@@ -169,7 +169,7 @@
             "output_type": null
           }
         ],
-        "sha256": "3d01e26a7ba8e01e414318984c090c15972cfe1df7532a25e3edd9c1085d9af3"
+        "sha256": "ba2f10d89005bee299b2cf657e394a26c3c14ecea5a1eb01966b2ba9913a78ee"
       },
       "/original/opened": {
         "input_count": 1,
@@ -192,7 +192,12 @@
             "output_type": null
           }
         ],
-        "sha256": "ac6acf96116fd9aa9d3d12fcb979768afb4411ef80303c2ce702d16aa99da555"
+        "sha256": "61b66f68a73f1daa6a41ea98beec75374e604cb7fe10f9cbbd0c3a42387493f8"
+      },
+      "/engine": {
+        "setup": true,
+        "input_count": 244,
+        "sha256": "3db2bb16651362b8c48148b44a828db7278471506f3ef39dce3c57b5db835362"
       }
     }
   }
